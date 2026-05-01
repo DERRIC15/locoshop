@@ -6,9 +6,9 @@ const createProductSchema = z.object({
     name: z.string().min(2).max(120),
     category: z.string().min(2).max(60),
     description: z.string().max(1000).optional(),
-    price: z.number().min(0),
-    compareAtPrice: z.number().min(0).optional(),
-    stock: z.number().int().min(0),
+    price: z.coerce.number().min(0),
+    compareAtPrice: z.coerce.number().min(0).optional(),
+    stock: z.coerce.number().int().min(0),
     sku: z.string().optional(),
     unit: z.string().default('piece')
   })

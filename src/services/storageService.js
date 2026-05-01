@@ -1,7 +1,7 @@
 const fs = require('fs/promises');
+const crypto = require('crypto');
 const path = require('path');
 const { PutObjectCommand, S3Client } = require('@aws-sdk/client-s3');
-const { v4: uuidv4 } = require('uuid');
 const { env } = require('../config/env');
 
 let s3Client;
@@ -9,7 +9,7 @@ let s3Client;
 async function uploadImage(file, folder) {
   if (!file) return null;
   const extension = path.extname(file.originalname) || '.jpg';
-  const key = `${folder}/${uuidv4()}${extension}`;
+  const key = `${folder}/${crypto.randomUUID()}${extension}`;
 
   if (env.storageDriver === 's3') {
     if (!s3Client) {

@@ -36,6 +36,7 @@ Base URL: `http://localhost:5000/api/v1`
 - `GET /auth/me`
 - `POST /shops`
 - `GET /shops/nearby?lat=15.8267&lng=78.0373&radiusKm=10`
+- `GET /shops/dashboard/summary`
 - `POST /products`
 - `GET /products/search?q=rice&category=grocery`
 - `POST /cart/checkout`
@@ -51,3 +52,16 @@ Base URL: `http://localhost:5000/api/v1`
 - Payments and delivery assignment are mock-friendly but shaped like production services.
 - Uploads default to local disk under `uploads/`. Switch `STORAGE_DRIVER=s3` for S3.
 - Role-based access is enforced for customer, shop owner, admin, and delivery partner flows.
+
+## Mobile App
+
+The Expo Android app lives in `mobile/`.
+
+```bash
+cd mobile
+copy .env.example .env
+npm run android
+```
+
+For Android emulator, keep `EXPO_PUBLIC_API_URL=http://10.0.2.2:5000/api/v1`.
+For Google Maps Android builds, set `EXPO_PUBLIC_GOOGLE_MAPS_API_KEY` in `mobile/.env`.
