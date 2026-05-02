@@ -22,6 +22,7 @@ if (Test-Path $AndroidSdk) {
 }
 
 $env:GRADLE_USER_HOME = $GradleUserHome
+$env:NODE_ENV = "development"
 
 Write-Host "Starting LocalMarket services..."
 & (Join-Path $Root "ensure-localmarket-services.ps1")

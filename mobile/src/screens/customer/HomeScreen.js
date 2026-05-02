@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Alert, RefreshControl, StyleSheet, Text, View } from 'react-native';
 import * as Location from 'expo-location';
-import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
 import { useDispatch } from 'react-redux';
 import { shopApi } from '../../api/shopApi';
 import { productApi } from '../../api/productApi';
@@ -14,8 +13,17 @@ import { addToCart } from '../../store/cartSlice';
 import { DEFAULT_LOCATION, HAS_GOOGLE_MAPS } from '../../config/env';
 import { colors } from '../../theme/colors';
 
+let Maps;
+if (HAS_GOOGLE_MAPS) {
+  Maps = require('react-native-maps');
+}
+
 export function HomeScreen() {
   const dispatch = useDispatch();
+  const maps = HAS_GOOGLE_MAPS ? Maps : null;
+  const MapView = maps?.default;
+  const Marker = maps?.Marker;
+  const PROVIDER_GOOGLE = maps?.PROVIDER_GOOGLE;
   const [location, setLocation] = useState(DEFAULT_LOCATION);
   const [shops, setShops] = useState([]);
   const [selectedShop, setSelectedShop] = useState(null);
@@ -63,7 +71,7 @@ export function HomeScreen() {
   return (
     <Screen refreshControl={<RefreshControl refreshing={loading} onRefresh={loadNearby} />}>
       <Text style={styles.title}>Nearby shops</Text>
-      {HAS_GOOGLE_MAPS ? (
+      {MapView ? (
         <MapView provider={PROVIDER_GOOGLE} style={styles.map} initialRegion={location} region={location} showsUserLocation>
           {shops.map((shop) => (
             <Marker

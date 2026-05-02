@@ -25,6 +25,7 @@ if (Test-Path $AndroidSdk) {
 }
 
 $env:GRADLE_USER_HOME = $GradleUserHome
+$env:NODE_ENV = "development"
 
 function Test-PortListening($Port) {
   $connection = Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue
@@ -66,7 +67,7 @@ if (-not (Test-PortListening 8081)) {
   Write-Host "Starting Metro on port 8081..."
   Start-Process `
     -FilePath "npx.cmd" `
-    -ArgumentList @("expo", "start", "--dev-client", "--localhost", "--port", "8081") `
+    -ArgumentList @("expo", "start", "--dev-client", "--localhost", "--port", "8081", "--clear") `
     -WorkingDirectory $Mobile `
     -RedirectStandardOutput $MetroLog `
     -RedirectStandardError $MetroErrorLog `
