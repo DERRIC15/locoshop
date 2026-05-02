@@ -7,6 +7,7 @@ $BackendLog = Join-Path $Logs "backend.log"
 $BackendErrorLog = Join-Path $Logs "backend-error.log"
 $AndroidSdk = "C:\Users\dider\AppData\Local\Android\Sdk"
 $AndroidStudioJbr = "C:\Program Files\Android\Android Studio\jbr"
+$GradleUserHome = Join-Path $Mobile ".gradle-user-home"
 
 New-Item -ItemType Directory -Force -Path $Logs | Out-Null
 
@@ -19,6 +20,8 @@ if (Test-Path $AndroidSdk) {
   $env:ANDROID_HOME = $AndroidSdk
   $env:ANDROID_SDK_ROOT = $AndroidSdk
 }
+
+$env:GRADLE_USER_HOME = $GradleUserHome
 
 Write-Host "Starting LocalMarket services..."
 & (Join-Path $Root "ensure-localmarket-services.ps1")

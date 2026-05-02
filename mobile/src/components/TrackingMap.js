@@ -1,9 +1,15 @@
 import MapView, { Marker, Polyline, PROVIDER_GOOGLE } from 'react-native-maps';
 import { StyleSheet, Text, View } from 'react-native';
+import { HAS_GOOGLE_MAPS } from '../config/env';
 import { colors } from '../theme/colors';
 import { addressToCoordinate, distanceKm, getRegionForCoordinates, pointToCoordinate } from '../utils/mapUtils';
+import { MapUnavailable } from './MapUnavailable';
 
 export function TrackingMap({ tracking, shop, deliveryAddress, style }) {
+  if (!HAS_GOOGLE_MAPS) {
+    return <MapUnavailable style={style} />;
+  }
+
   const deliveryCoordinate = pointToCoordinate(tracking?.currentLocation);
   const shopCoordinate = pointToCoordinate(shop?.location, deliveryCoordinate);
   const customerCoordinate = addressToCoordinate(deliveryAddress, deliveryCoordinate);

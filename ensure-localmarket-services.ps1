@@ -9,6 +9,7 @@ $MetroLog = Join-Path $Logs "metro.log"
 $MetroErrorLog = Join-Path $Logs "metro-error.log"
 $AndroidSdk = "C:\Users\dider\AppData\Local\Android\Sdk"
 $AndroidStudioJbr = "C:\Program Files\Android\Android Studio\jbr"
+$GradleUserHome = Join-Path $Mobile ".gradle-user-home"
 $Adb = Join-Path $AndroidSdk "platform-tools\adb.exe"
 
 New-Item -ItemType Directory -Force -Path $Logs | Out-Null
@@ -22,6 +23,8 @@ if (Test-Path $AndroidSdk) {
   $env:ANDROID_HOME = $AndroidSdk
   $env:ANDROID_SDK_ROOT = $AndroidSdk
 }
+
+$env:GRADLE_USER_HOME = $GradleUserHome
 
 function Test-PortListening($Port) {
   $connection = Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue

@@ -9,8 +9,9 @@ import { EmptyState } from '../../components/EmptyState';
 import { ProductCard } from '../../components/ProductCard';
 import { Screen } from '../../components/Screen';
 import { ShopCard } from '../../components/ShopCard';
+import { MapUnavailable } from '../../components/MapUnavailable';
 import { addToCart } from '../../store/cartSlice';
-import { DEFAULT_LOCATION } from '../../config/env';
+import { DEFAULT_LOCATION, HAS_GOOGLE_MAPS } from '../../config/env';
 import { colors } from '../../theme/colors';
 
 export function HomeScreen() {
@@ -62,19 +63,23 @@ export function HomeScreen() {
   return (
     <Screen refreshControl={<RefreshControl refreshing={loading} onRefresh={loadNearby} />}>
       <Text style={styles.title}>Nearby shops</Text>
-      <MapView provider={PROVIDER_GOOGLE} style={styles.map} initialRegion={location} region={location} showsUserLocation>
-        {shops.map((shop) => (
-          <Marker
-            key={shop._id}
-            coordinate={{
-              latitude: shop.location.coordinates[1],
-              longitude: shop.location.coordinates[0]
-            }}
-            title={shop.name}
-            description={shop.category}
-          />
-        ))}
-      </MapView>
+      {HAS_GOOGLE_MAPS ? (
+        <MapView provider={PROVIDER_GOOGLE} style={styles.map} initialRegion={location} region={location} showsUserLocation>
+          {shops.map((shop) => (
+            <Marker
+              key={shop._id}
+              coordinate={{
+                latitude: shop.location.coordinates[1],
+                longitude: shop.location.coordinates[0]
+              }}
+              title={shop.name}
+              description={shop.category}
+            />
+          ))}
+        </MapView>
+      ) : (
+        <MapUnavailable style={styles.map} />
+      )}
       {shops.length ? shops.map((shop) => <ShopCard key={shop._id} shop={shop} onPress={() => selectShop(shop)} />) : <EmptyState title="No approved shops nearby" message="Try again after shop owners register and admins approve them." />}
       {selectedShop ? (
         <View style={styles.section}>
