@@ -24,7 +24,8 @@ For production Android builds, add a Google Maps Android SDK key to `.env`. The 
 
 ## Implemented
 
-- Customer and shop-owner registration/login
+- OTP login using phone or email
+- Customer, shop-owner, and delivery-partner role login
 - JWT persistence with AsyncStorage
 - Role-based navigation
 - Nearby shops with Android location permission and Google/React Native Maps

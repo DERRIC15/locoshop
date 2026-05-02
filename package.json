@@ -6,6 +6,7 @@
   "type": "commonjs",
   "scripts": {
     "dev": "nodemon src/server.js",
+    "dev:memory": "set USE_MEMORY_DB=true&& set AUTO_SEED=true&& nodemon src/server.js",
     "start": "node src/server.js",
     "seed": "node src/scripts/seed.js",
     "lint": "eslint src --ext .js",
@@ -29,6 +30,7 @@
     "express-rate-limit": "^7.5.0",
     "helmet": "^8.0.0",
     "jsonwebtoken": "^9.0.2",
+    "mongodb-memory-server": "^11.1.0",
     "mongoose": "^8.10.1",
     "morgan": "^1.10.0",
     "multer": "^2.0.2",

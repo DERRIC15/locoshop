@@ -1,4 +1,5 @@
 const authService = require('../services/authService');
+const otpService = require('../services/otpService');
 const { asyncHandler } = require('../utils/asyncHandler');
 
 const register = asyncHandler(async (req, res) => {
@@ -15,4 +16,14 @@ const me = asyncHandler(async (req, res) => {
   res.json({ user: req.user });
 });
 
-module.exports = { register, login, me };
+const requestOtp = asyncHandler(async (req, res) => {
+  const result = await otpService.requestOtp(req.body);
+  res.json(result);
+});
+
+const verifyOtp = asyncHandler(async (req, res) => {
+  const result = await otpService.verifyOtp(req.body);
+  res.json(result);
+});
+
+module.exports = { register, login, me, requestOtp, verifyOtp };

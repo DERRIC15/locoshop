@@ -18,4 +18,20 @@ const loginSchema = z.object({
   })
 });
 
-module.exports = { registerSchema, loginSchema };
+const requestOtpSchema = z.object({
+  body: z.object({
+    identifier: z.string().min(5).max(120),
+    channel: z.enum(['email', 'phone']).optional(),
+    role: z.enum(['customer', 'shop_owner', 'delivery_partner']).default('customer')
+  })
+});
+
+const verifyOtpSchema = z.object({
+  body: z.object({
+    identifier: z.string().min(5).max(120),
+    otp: z.string().length(6),
+    role: z.enum(['customer', 'shop_owner', 'delivery_partner']).default('customer')
+  })
+});
+
+module.exports = { registerSchema, loginSchema, requestOtpSchema, verifyOtpSchema };

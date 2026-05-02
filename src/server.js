@@ -1,10 +1,15 @@
 const { createApp } = require('./app');
 const { connectDatabase } = require('./config/database');
 const { env } = require('./config/env');
+const { seedData } = require('./scripts/seedData');
 const logger = require('./utils/logger');
 
 async function bootstrap() {
   await connectDatabase();
+  if (env.autoSeed) {
+    await seedData({ clear: false });
+    logger.info('Sample data ready');
+  }
 
   const app = createApp();
   const server = app.listen(env.port, () => {

@@ -21,18 +21,31 @@ Express + MongoDB backend for the LocalMarket Android MVP.
    npm run dev
    ```
 
+No MongoDB installed yet? Use the in-memory dev database:
+
+```bash
+npm run dev:memory
+```
+
+This auto-seeds sample accounts each time the server starts. Data is temporary and resets when the server stops.
+
 Base URL: `http://localhost:5000/api/v1`
 
 ## Sample Accounts
 
-- Admin: `admin@localmarket.test` / `Password@123`
-- Shop owner: `owner@localmarket.test` / `Password@123`
-- Customer: `customer@localmarket.test` / `Password@123`
+- Admin: `admin@localmarket.test`
+- Shop owner: `owner@localmarket.test`
+- Customer: `customer@localmarket.test`
+- Delivery partner: `delivery@localmarket.test`
+
+The mobile app uses OTP login. In development, `POST /auth/otp/request` returns `devOtp` so you can test without SMS/email delivery.
 
 ## Main Endpoints
 
 - `POST /auth/register`
 - `POST /auth/login`
+- `POST /auth/otp/request`
+- `POST /auth/otp/verify`
 - `GET /auth/me`
 - `POST /shops`
 - `GET /shops/nearby?lat=15.8267&lng=78.0373&radiusKm=10`

@@ -18,6 +18,16 @@ export const login = createAsyncThunk('auth/login', async (payload) => {
   return data.user;
 });
 
+export const requestOtp = createAsyncThunk('auth/requestOtp', async (payload) => {
+  return authApi.requestOtp(payload);
+});
+
+export const verifyOtp = createAsyncThunk('auth/verifyOtp', async (payload) => {
+  const data = await authApi.verifyOtp(payload);
+  await setToken(data.token);
+  return data.user;
+});
+
 export const register = createAsyncThunk('auth/register', async (payload) => {
   const data = await authApi.register(payload);
   await setToken(data.token);
@@ -62,6 +72,29 @@ const authSlice = createSlice({
         state.loading = false;
       })
       .addCase(login.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.error.message;
+      })
+      .addCase(requestOtp.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(requestOtp.fulfilled, (state) => {
+        state.loading = false;
+      })
+      .addCase(requestOtp.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.error.message;
+      })
+      .addCase(verifyOtp.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(verifyOtp.fulfilled, (state, action) => {
+        state.user = action.payload;
+        state.loading = false;
+      })
+      .addCase(verifyOtp.rejected, (state, action) => {
         state.loading = false;
         state.error = action.error.message;
       })

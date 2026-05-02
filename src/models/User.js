@@ -4,9 +4,9 @@ const mongoose = require('mongoose');
 const userSchema = new mongoose.Schema(
   {
     name: { type: String, required: true, trim: true, maxlength: 80 },
-    email: { type: String, required: true, unique: true, lowercase: true, trim: true },
-    phone: { type: String, required: true, unique: true, trim: true },
-    passwordHash: { type: String, required: true, select: false },
+    email: { type: String, unique: true, sparse: true, lowercase: true, trim: true },
+    phone: { type: String, unique: true, sparse: true, trim: true },
+    passwordHash: { type: String, select: false },
     role: {
       type: String,
       enum: ['customer', 'shop_owner', 'admin', 'delivery_partner'],
@@ -32,6 +32,13 @@ const userSchema = new mongoose.Schema(
 );
 
 userSchema.index({ 'defaultAddress.location': '2dsphere' });
+
+userSchema.pre('validate', function requireContact(next) {
+  if (!this.email && !this.phone) {
+    return next(new Error('Either email or phone is required'));
+  }
+  next();
+});
 
 userSchema.methods.comparePassword = function comparePassword(password) {
   return bcrypt.compare(password, this.passwordHash);

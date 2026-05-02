@@ -4,20 +4,35 @@ import { useDispatch, useSelector } from 'react-redux';
 import { Button } from '../../components/Button';
 import { Input } from '../../components/Input';
 import { Screen } from '../../components/Screen';
-import { login } from '../../store/authSlice';
+import { SegmentedControl } from '../../components/SegmentedControl';
+import { requestOtp, verifyOtp } from '../../store/authSlice';
 import { colors } from '../../theme/colors';
 
-export function LoginScreen({ navigation }) {
+export function LoginScreen() {
   const dispatch = useDispatch();
   const { loading } = useSelector((state) => state.auth);
-  const [email, setEmail] = useState('customer@localmarket.test');
-  const [password, setPassword] = useState('Password@123');
+  const [role, setRole] = useState('customer');
+  const [identifier, setIdentifier] = useState('customer@localmarket.test');
+  const [otp, setOtp] = useState('');
+  const [otpSent, setOtpSent] = useState(false);
+  const [devOtp, setDevOtp] = useState('');
 
-  const submit = async () => {
+  const sendOtp = async () => {
     try {
-      await dispatch(login({ email, password })).unwrap();
+      const result = await dispatch(requestOtp({ identifier, role })).unwrap();
+      setOtpSent(true);
+      setDevOtp(result.devOtp || '');
+      Alert.alert('OTP sent', result.devOtp ? `Development OTP: ${result.devOtp}` : `OTP sent to ${result.destination}`);
     } catch (error) {
-      Alert.alert('Login failed', error.message);
+      Alert.alert('Could not send OTP', error.message);
+    }
+  };
+
+  const submitOtp = async () => {
+    try {
+      await dispatch(verifyOtp({ identifier, otp, role })).unwrap();
+    } catch (error) {
+      Alert.alert('OTP verification failed', error.message);
     }
   };
 
@@ -25,12 +40,42 @@ export function LoginScreen({ navigation }) {
     <Screen>
       <View style={styles.hero}>
         <Text style={styles.brand}>LocalMarket</Text>
-        <Text style={styles.subtitle}>Sell local. Buy nearby. Keep the shop owner in control.</Text>
+        <Text style={styles.subtitle}>Login with OTP using your phone number or email.</Text>
       </View>
-      <Input label="Email" value={email} onChangeText={setEmail} keyboardType="email-address" />
-      <Input label="Password" value={password} onChangeText={setPassword} secureTextEntry />
-      <Button title="Login" onPress={submit} loading={loading} />
-      <Button title="Create an account" variant="secondary" onPress={() => navigation.navigate('Register')} style={styles.secondary} />
+
+      <SegmentedControl
+        value={role}
+        onChange={setRole}
+        options={[
+          { label: 'Customer', value: 'customer' },
+          { label: 'Owner', value: 'shop_owner' },
+          { label: 'Delivery', value: 'delivery_partner' }
+        ]}
+      />
+
+      <Input
+        label="Phone or email"
+        value={identifier}
+        onChangeText={(value) => {
+          setIdentifier(value);
+          setOtpSent(false);
+          setOtp('');
+          setDevOtp('');
+        }}
+        placeholder="9876543210 or name@email.com"
+        keyboardType={identifier.includes('@') ? 'email-address' : 'default'}
+      />
+
+      {otpSent ? (
+        <>
+          {devOtp ? <Text style={styles.devOtp}>Dev OTP: {devOtp}</Text> : null}
+          <Input label="Enter 6-digit OTP" value={otp} onChangeText={setOtp} keyboardType="number-pad" />
+          <Button title="Verify and login" onPress={submitOtp} loading={loading} />
+          <Button title="Resend OTP" variant="secondary" onPress={sendOtp} loading={loading} style={styles.secondary} />
+        </>
+      ) : (
+        <Button title="Send OTP" onPress={sendOtp} loading={loading} />
+      )}
     </Screen>
   );
 }
@@ -38,7 +83,7 @@ export function LoginScreen({ navigation }) {
 const styles = StyleSheet.create({
   hero: {
     marginTop: 36,
-    marginBottom: 34
+    marginBottom: 28
   },
   brand: {
     color: colors.ink,
@@ -50,6 +95,14 @@ const styles = StyleSheet.create({
     fontSize: 16,
     lineHeight: 23,
     marginTop: 8
+  },
+  devOtp: {
+    color: colors.primaryDark,
+    fontWeight: '900',
+    marginBottom: 12,
+    backgroundColor: '#E7F7EF',
+    padding: 12,
+    borderRadius: 8
   },
   secondary: {
     marginTop: 12
