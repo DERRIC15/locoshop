@@ -22,7 +22,7 @@ export function LoginScreen() {
     try {
       const result = await dispatch(requestOtp({ identifier, role, intent, name: name.trim() || undefined })).unwrap();
       setOtpSent(true);
-      Alert.alert('OTP sent', `OTP sent to ${result.destination}`);
+      Alert.alert('OTP ready', `Use OTP 123456 for this local test account. Real SMS/email delivery will be connected later.`);
     } catch (error) {
       Alert.alert('Could not send OTP', error.message);
     }
@@ -86,6 +86,7 @@ export function LoginScreen() {
 
       {otpSent ? (
         <>
+          <Text style={styles.testOtp}>Local test OTP: 123456</Text>
           <Input label="Enter 6-digit OTP" value={otp} onChangeText={setOtp} keyboardType="number-pad" />
           <Button title="Verify and login" onPress={submitOtp} loading={loading} />
           <Button title="Resend OTP" variant="secondary" onPress={sendOtp} loading={loading} style={styles.secondary} />
@@ -112,6 +113,14 @@ const styles = StyleSheet.create({
     fontSize: 16,
     lineHeight: 23,
     marginTop: 8
+  },
+  testOtp: {
+    color: colors.primaryDark,
+    fontWeight: '900',
+    marginBottom: 12,
+    backgroundColor: '#E7F7EF',
+    padding: 12,
+    borderRadius: 8
   },
   secondary: {
     marginTop: 12
