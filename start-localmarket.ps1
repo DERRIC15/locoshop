@@ -5,46 +5,24 @@ $Mobile = Join-Path $Root "mobile"
 $Logs = Join-Path $Root "logs"
 $BackendLog = Join-Path $Logs "backend.log"
 $BackendErrorLog = Join-Path $Logs "backend-error.log"
+$AndroidSdk = "C:\Users\dider\AppData\Local\Android\Sdk"
+$AndroidStudioJbr = "C:\Program Files\Android\Android Studio\jbr"
 
 New-Item -ItemType Directory -Force -Path $Logs | Out-Null
 
-Write-Host "Stopping old LocalMarket processes..."
-& (Join-Path $Root "stop-localmarket.ps1") | Out-Null
-
-Write-Host "Starting LocalMarket API on http://localhost:5000 ..."
-$backend = Start-Process `
-  -FilePath "npm.cmd" `
-  -ArgumentList @("run", "dev:memory") `
-  -WorkingDirectory $Root `
-  -RedirectStandardOutput $BackendLog `
-  -RedirectStandardError $BackendErrorLog `
-  -PassThru
-
-$ready = $false
-for ($i = 0; $i -lt 30; $i++) {
-  Start-Sleep -Seconds 1
-  try {
-    $health = Invoke-RestMethod -Uri "http://localhost:5000/health" -TimeoutSec 2
-    if ($health.ok -eq $true) {
-      $ready = $true
-      break
-    }
-  } catch {
-  }
+if (Test-Path $AndroidStudioJbr) {
+  $env:JAVA_HOME = $AndroidStudioJbr
+  $env:Path = "$AndroidStudioJbr\bin;$env:Path"
 }
 
-if (-not $ready) {
-  Write-Host "Backend did not become ready. Last backend log lines:"
-  if (Test-Path $BackendLog) {
-    Get-Content $BackendLog -Tail 30
-  }
-  if (Test-Path $BackendErrorLog) {
-    Get-Content $BackendErrorLog -Tail 30
-  }
-  exit 1
+if (Test-Path $AndroidSdk) {
+  $env:ANDROID_HOME = $AndroidSdk
+  $env:ANDROID_SDK_ROOT = $AndroidSdk
 }
 
-Write-Host "Backend ready. Logs: $BackendLog and $BackendErrorLog"
+Write-Host "Starting LocalMarket services..."
+& (Join-Path $Root "ensure-localmarket-services.ps1")
+Write-Host "Backend logs: $BackendLog and $BackendErrorLog"
 Write-Host "Starting LocalMarket Android app in this terminal..."
 Write-Host "Press Ctrl+C here to stop the Android run. Run .\stop-localmarket.cmd to stop backend too."
 
