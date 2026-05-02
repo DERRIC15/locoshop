@@ -628,3 +628,19 @@
 [32m[nodemon] restarting due to changes...[39m
 [32m[nodemon] starting `node src/server.js`[39m
 [32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `node src/server.js`[39m
+[32m[nodemon] restarting due to changes...[39m
+{"level":"info","message":"MongoDB connected","time":"2026-05-02T21:11:21.908Z"}
+{"level":"info","message":"LocalMarket API listening on port 5000","time":"2026-05-02T21:11:22.765Z"}
+[32m[nodemon] starting `node src/server.js`[39m
+{"level":"info","message":"MongoDB connected","time":"2026-05-02T21:11:54.324Z"}
+{"level":"info","message":"LocalMarket API listening on port 5000","time":"2026-05-02T21:11:54.408Z"}
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `node src/server.js`[39m
+{"level":"info","message":"MongoDB connected","time":"2026-05-02T21:12:16.552Z"}
+{"level":"info","message":"LocalMarket API listening on port 5000","time":"2026-05-02T21:12:16.577Z"}
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `node src/server.js`[39m
+{"level":"info","message":"MongoDB connected","time":"2026-05-02T21:13:20.724Z"}
+{"level":"info","message":"LocalMarket API listening on port 5000","time":"2026-05-02T21:13:20.797Z"}
