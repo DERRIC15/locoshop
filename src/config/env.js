@@ -9,6 +9,8 @@ const env = {
   autoSeed: process.env.AUTO_SEED === 'true',
   jwtSecret: process.env.JWT_SECRET || 'dev-only-localmarket-secret',
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
+  otpFixedCode: process.env.OTP_FIXED_CODE || '123456',
+  showDevOtp: process.env.SHOW_DEV_OTP === 'true',
   corsOrigin: process.env.CORS_ORIGIN || '*',
   commissionRate: Number(process.env.COMMISSION_RATE || 0.08),
   stripeEnabled: process.env.STRIPE_ENABLED === 'true',

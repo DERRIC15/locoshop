@@ -22,6 +22,13 @@ Use `10.0.2.2` for Android emulator access to your host machine. For a physical 
 
 For production Android builds, add a Google Maps Android SDK key to `.env`. The app reads it from `EXPO_PUBLIC_GOOGLE_MAPS_API_KEY` in `app.config.js`.
 
+To avoid the Expo Go launcher screen, create/run the native Android app:
+
+```bash
+npm run prebuild:android
+npm run run:android
+```
+
 ## Implemented
 
 - OTP login using phone or email

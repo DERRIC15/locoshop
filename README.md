@@ -78,3 +78,11 @@ npm run android
 
 For Android emulator, keep `EXPO_PUBLIC_API_URL=http://10.0.2.2:5000/api/v1`.
 For Google Maps Android builds, set `EXPO_PUBLIC_GOOGLE_MAPS_API_KEY` in `mobile/.env`.
+
+If Expo Go opens its own home screen, run the native Android app from `mobile/android` or use:
+
+```bash
+cd mobile
+npm run prebuild:android
+npm run run:android
+```
