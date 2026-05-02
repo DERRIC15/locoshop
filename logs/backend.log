@@ -7,7 +7,13 @@
 [33m[nodemon] watching path(s): *.*[39m
 [33m[nodemon] watching extensions: js,mjs,cjs,json[39m
 [32m[nodemon] starting `node src/server.js`[39m
-{"level":"info","message":"In-memory MongoDB connected","time":"2026-05-02T17:55:03.312Z"}
-{"level":"info","message":"Sample data ready","time":"2026-05-02T17:55:03.686Z"}
-{"level":"info","message":"LocalMarket API listening on port 5000","time":"2026-05-02T17:55:03.706Z"}
-[0mGET /health [32m200[0m 7.934 ms - 67[0m
+{"level":"info","message":"In-memory MongoDB connected","time":"2026-05-02T18:14:32.297Z"}
+{"level":"info","message":"Sample data ready","time":"2026-05-02T18:14:43.971Z"}
+{"level":"info","message":"LocalMarket API listening on port 5000","time":"2026-05-02T18:14:44.093Z"}
+[0mGET /health [32m200[0m 15.220 ms - 67[0m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `node src/server.js`[39m
+{"level":"info","message":"In-memory MongoDB connected","time":"2026-05-02T18:28:47.717Z"}
+{"level":"info","message":"Sample data ready","time":"2026-05-02T18:28:48.231Z"}
+{"level":"info","message":"LocalMarket API listening on port 5000","time":"2026-05-02T18:28:48.249Z"}
