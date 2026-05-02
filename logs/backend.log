@@ -7,7 +7,7 @@
 [33m[nodemon] watching path(s): *.*[39m
 [33m[nodemon] watching extensions: js,mjs,cjs,json[39m
 [32m[nodemon] starting `node src/server.js`[39m
-{"level":"info","message":"In-memory MongoDB connected","time":"2026-05-02T16:49:01.426Z"}
-{"level":"info","message":"Sample data ready","time":"2026-05-02T16:49:01.954Z"}
-{"level":"info","message":"LocalMarket API listening on port 5000","time":"2026-05-02T16:49:01.972Z"}
-[0mGET /health [32m200[0m 7.915 ms - 67[0m
+{"level":"info","message":"In-memory MongoDB connected","time":"2026-05-02T16:50:07.108Z"}
+{"level":"info","message":"Sample data ready","time":"2026-05-02T16:50:07.641Z"}
+{"level":"info","message":"LocalMarket API listening on port 5000","time":"2026-05-02T16:50:07.662Z"}
+[0mGET /health [32m200[0m 12.652 ms - 67[0m
