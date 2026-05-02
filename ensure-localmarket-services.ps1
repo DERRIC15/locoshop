@@ -36,7 +36,7 @@ if (-not (Test-PortListening 5000)) {
   Write-Host "Starting LocalMarket API on port 5000..."
   Start-Process `
     -FilePath "npm.cmd" `
-    -ArgumentList @("run", "dev:memory") `
+    -ArgumentList @("run", "dev") `
     -WorkingDirectory $Root `
     -RedirectStandardOutput $BackendLog `
     -RedirectStandardError $BackendErrorLog `
