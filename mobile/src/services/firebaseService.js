@@ -1,19 +1,21 @@
-import messaging from '@react-native-firebase/messaging';
+import messaging, { getMessaging, requestPermission, getToken, AuthorizationStatus } from '@react-native-firebase/messaging';
 
 let firebaseReady = false;
 
 export async function initializeFirebaseMessaging() {
   try {
-    const permission = await messaging().requestPermission();
+    // Modular API for v22+
+    const authStatus = await requestPermission(getMessaging());
+
     const enabled =
-      permission === messaging.AuthorizationStatus.AUTHORIZED ||
-      permission === messaging.AuthorizationStatus.PROVISIONAL;
+      authStatus === AuthorizationStatus.AUTHORIZED ||
+      authStatus === AuthorizationStatus.PROVISIONAL;
 
     if (!enabled) {
       return { enabled: false, token: null };
     }
 
-    const token = await messaging().getToken();
+    const token = await getToken(getMessaging());
     firebaseReady = true;
     return { enabled: true, token };
   } catch (error) {

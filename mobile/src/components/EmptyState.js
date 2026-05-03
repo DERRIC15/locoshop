@@ -1,9 +1,14 @@
 import { StyleSheet, Text, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { colors } from '../theme/colors';
+import { spacing } from '../theme/spacing';
 
-export function EmptyState({ title, message }) {
+export function EmptyState({ title, message, icon = 'search-outline' }) {
   return (
     <View style={styles.container}>
+      <View style={styles.iconCircle}>
+        <Ionicons name={icon} size={42} color={colors.primary} />
+      </View>
       <Text style={styles.title}>{title}</Text>
       <Text style={styles.message}>{message}</Text>
     </View>
@@ -12,18 +17,32 @@ export function EmptyState({ title, message }) {
 
 const styles = StyleSheet.create({
   container: {
-    padding: 20,
-    alignItems: 'center'
+    padding: spacing.xl,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: spacing.xxl,
+  },
+  iconCircle: {
+    width: 84,
+    height: 84,
+    borderRadius: 42,
+    backgroundColor: colors.primaryLight,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: spacing.lg,
   },
   title: {
     color: colors.ink,
-    fontSize: 17,
-    fontWeight: '800',
-    marginBottom: 6
+    fontSize: 20,
+    fontWeight: '700',
+    marginBottom: spacing.sm,
+    textAlign: 'center',
   },
   message: {
-    color: colors.muted,
+    color: colors.slate,
     textAlign: 'center',
-    lineHeight: 20
+    lineHeight: 22,
+    fontSize: 15,
+    paddingHorizontal: spacing.xl,
   }
 });

@@ -1,35 +1,60 @@
+import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { HAS_GOOGLE_MAPS } from '../config/env';
+import { WebView } from 'react-native-webview';
 import { colors } from '../theme/colors';
-import { addressToCoordinate, distanceKm, getRegionForCoordinates, pointToCoordinate } from '../utils/mapUtils';
-import { MapUnavailable } from './MapUnavailable';
-
-let Maps;
-if (HAS_GOOGLE_MAPS) {
-  Maps = require('react-native-maps');
-}
+import { pointToCoordinate, addressToCoordinate, distanceKm } from '../utils/mapUtils';
 
 export function TrackingMap({ tracking, shop, deliveryAddress, style }) {
-  if (!HAS_GOOGLE_MAPS) {
-    return <MapUnavailable style={style} />;
-  }
+  const deliveryCoord = pointToCoordinate(tracking?.currentLocation);
+  const shopCoord = pointToCoordinate(shop?.location, deliveryCoord);
+  const customerCoord = addressToCoordinate(deliveryAddress, deliveryCoord);
 
-  const { default: MapView, Marker, Polyline, PROVIDER_GOOGLE } = Maps;
-  const deliveryCoordinate = pointToCoordinate(tracking?.currentLocation);
-  const shopCoordinate = pointToCoordinate(shop?.location, deliveryCoordinate);
-  const customerCoordinate = addressToCoordinate(deliveryAddress, deliveryCoordinate);
-  const route = [shopCoordinate, deliveryCoordinate, customerCoordinate];
-  const region = getRegionForCoordinates(route);
-  const remainingKm = distanceKm(deliveryCoordinate, customerCoordinate);
+  const remainingKm = distanceKm(deliveryCoord, customerCoord);
+
+  const mapHtml = `
+    <!DOCTYPE html>
+    <html>
+      <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+        <style>
+          body { margin: 0; padding: 0; }
+          #map { height: 100vh; width: 100vw; }
+          .leaflet-control-attribution { display: none; }
+        </style>
+      </head>
+      <body>
+        <div id="map"></div>
+        <script>
+          const map = L.map('map');
+
+          L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+          const points = [
+            [${shopCoord.latitude}, ${shopCoord.longitude}],
+            [${deliveryCoord.latitude}, ${deliveryCoord.longitude}],
+            [${customerCoord.latitude}, ${customerCoord.longitude}]
+          ];
+
+          L.marker(points[0]).addTo(map).bindPopup('Shop');
+          L.marker(points[1]).addTo(map).bindPopup('Delivery');
+          L.marker(points[2]).addTo(map).bindPopup('Customer');
+
+          const polyline = L.polyline(points, {color: '${colors.primary}'}).addTo(map);
+          map.fitBounds(polyline.getBounds(), { padding: [20, 20] });
+        </script>
+      </body>
+    </html>
+  `;
 
   return (
     <View style={[styles.container, style]}>
-      <MapView provider={PROVIDER_GOOGLE} style={StyleSheet.absoluteFill} region={region}>
-        <Polyline coordinates={route} strokeColor={colors.primary} strokeWidth={5} lineDashPattern={[1]} />
-        <Marker coordinate={shopCoordinate} title={shop?.name || 'Shop'} pinColor={colors.primaryDark} />
-        <Marker coordinate={deliveryCoordinate} title="Delivery partner" description="Current location" pinColor={colors.accent} />
-        <Marker coordinate={customerCoordinate} title="Customer" description={deliveryAddress?.line1} pinColor={colors.danger} />
-      </MapView>
+      <WebView
+        originWhitelist={['*']}
+        source={{ html: mapHtml }}
+        style={StyleSheet.absoluteFill}
+      />
       <View style={styles.overlay}>
         <Text style={styles.distance}>{remainingKm.toFixed(1)} km away</Text>
         <Text style={styles.eta}>ETA {tracking?.etaMinutes ?? 0} min</Text>
@@ -44,7 +69,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     borderWidth: 1,
     borderColor: colors.border,
-    backgroundColor: colors.border
+    backgroundColor: '#eee'
   },
   overlay: {
     position: 'absolute',
@@ -56,7 +81,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     paddingHorizontal: 12,
     paddingVertical: 10,
-    backgroundColor: 'rgba(255,255,255,0.94)'
+    backgroundColor: 'rgba(255,255,255,0.9)'
   },
   distance: {
     color: colors.ink,

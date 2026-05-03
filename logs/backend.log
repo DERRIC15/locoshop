@@ -7,640 +7,169 @@
 [33m[nodemon] watching path(s): *.*[39m
 [33m[nodemon] watching extensions: js,mjs,cjs,json[39m
 [32m[nodemon] starting `node src/server.js`[39m
-{"level":"info","message":"MongoDB connected","time":"2026-05-02T20:46:42.519Z"}
-{"level":"info","message":"LocalMarket API listening on port 5000","time":"2026-05-02T20:46:42.540Z"}
-[0mGET /health [32m200[0m 9.148 ms - 67[0m
-[0mGET /health [32m200[0m 0.617 ms - 67[0m
-[0mGET /health [32m200[0m 0.617 ms - 67[0m
-[0mGET /api/v1/shops/nearby?lat=15.8267&lng=78.0373&radius=50 [32m200[0m 41.692 ms - 673[0m
-[0mPOST /api/v1/auth/otp/request [33m404[0m 10.549 ms - 56[0m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
+{"level":"info","message":"MongoDB connected","time":"2026-05-03T04:47:03.412Z"}
+{"level":"info","message":"LocalMarket API listening on port 5000","time":"2026-05-03T04:47:03.430Z"}
+[0mGET /health [32m200[0m 7.884 ms - 67[0m
+[0mGET /api/v1/auth/me [32m200[0m 24.587 ms - 460[0m
+[0mGET /api/v1/shops/nearby?lat=37.4219983&lng=-122.084&radiusKm=10 [36m304[0m 6.710 ms - -[0m
+[0mGET /api/v1/shops/nearby?lat=15.8267&lng=78.0373&radiusKm=50 [36m304[0m 13.716 ms - -[0m
+[0mGET /api/v1/orders/my [36m304[0m 10.718 ms - -[0m
+[0mGET /api/v1/orders/my [36m304[0m 6.227 ms - -[0m
+LocalMarket OTP for owner@localmarket.test: 123456
+[0mPOST /api/v1/auth/otp/request [32m200[0m 3.880 ms - 99[0m
+[0mPOST /api/v1/auth/otp/verify [32m200[0m 23.147 ms - 565[0m
+[0mGET /api/v1/shops/dashboard/summary [32m200[0m 12.187 ms - 678[0m
+[0mGET /api/v1/shops/mine [32m200[0m 7.578 ms - 613[0m
+[0mGET /api/v1/products/search?shop=69f662ae778721ff5aa9f0b6&limit=100 [36m304[0m 8.691 ms - -[0m
+[0mGET /api/v1/orders/my [36m304[0m 4.602 ms - -[0m
+[0mGET /api/v1/shops/mine [36m304[0m 4.191 ms - -[0m
+[0mGET /api/v1/products/search?shop=69f662ae778721ff5aa9f0b6&limit=100 [36m304[0m 4.936 ms - -[0m
+[0mGET /api/v1/shops/dashboard/summary [36m304[0m 5.546 ms - -[0m
+[0mGET /api/v1/shops/mine [36m304[0m 5.190 ms - -[0m
+[0mGET /api/v1/products/search?shop=69f662ae778721ff5aa9f0b6&limit=100 [36m304[0m 8.797 ms - -[0m
+[0mGET /api/v1/orders/my [36m304[0m 4.992 ms - -[0m
+[0mGET /api/v1/shops/mine [36m304[0m 3.363 ms - -[0m
+[0mGET /api/v1/products/search?shop=69f662ae778721ff5aa9f0b6&limit=100 [36m304[0m 5.546 ms - -[0m
+[0mGET /api/v1/shops/mine [36m304[0m 3.161 ms - -[0m
+[0mPATCH /api/v1/shops/69f662ae778721ff5aa9f0b6 [32m200[0m 9.976 ms - 619[0m
+LocalMarket OTP for customer@localmarket.test: 123456
+[0mPOST /api/v1/auth/otp/request [32m200[0m 3.701 ms - 99[0m
+[0mPOST /api/v1/auth/otp/verify [32m200[0m 4.502 ms - 667[0m
+[0mGET /api/v1/shops/nearby?lat=37.4219983&lng=-122.084&radiusKm=10 [32m200[0m 6.714 ms - 679[0m
+[0mGET /api/v1/orders/my [36m304[0m 4.347 ms - -[0m
+[0mGET /api/v1/products/search?category=grocery&limit=50 [32m200[0m 4.363 ms - -[0m
+[0mGET /api/v1/products/search?category=pharmacy&limit=50 [32m200[0m 2.491 ms - 61[0m
+[0mGET /api/v1/products/search?category=grocery&limit=50 [36m304[0m 4.790 ms - -[0m
+[0mGET /api/v1/products/search?category=food&limit=50 [32m200[0m 4.065 ms - 61[0m
+[0mGET /api/v1/products/search?category=electronics&limit=50 [32m200[0m 2.088 ms - 61[0m
+[0mGET /api/v1/products/search?category=grocery&limit=50 [36m304[0m 4.885 ms - -[0m
+[0mGET /api/v1/products/search?q=Organic+Rice&limit=50 [32m200[0m 27.021 ms - 611[0m
+[0mGET /api/v1/products/search?q=Organic+Ric&limit=50 [32m200[0m 2.731 ms - 61[0m
+[0mGET /api/v1/products/search?q=Detergent&limit=50 [32m200[0m 2.493 ms - 61[0m
+[0mGET /api/v1/products/search?q=Detergen&limit=50 [32m200[0m 2.758 ms - 61[0m
+[0mGET /api/v1/products/search?q=Fresh+Milk&limit=50 [32m200[0m 4.693 ms - 610[0m
+[0mGET /api/v1/products/search?q=Fresh+Mil&limit=50 [32m200[0m 5.413 ms - 610[0m
+[0mGET /api/v1/products/search?category=grocery&limit=50 [36m304[0m 4.221 ms - -[0m
+[0mGET /api/v1/products/search?category=grocery&limit=50 [36m304[0m 4.908 ms - -[0m
+LocalMarket OTP for customer@localmarket.test: 123456
+[0mPOST /api/v1/auth/otp/request [32m200[0m 4.377 ms - 99[0m
+[0mPOST /api/v1/auth/otp/verify [32m200[0m 4.431 ms - 667[0m
+[0mGET /api/v1/shops/nearby?lat=37.4219983&lng=-122.084&radiusKm=10 [36m304[0m 8.242 ms - -[0m
+[0mGET /health [32m200[0m 0.323 ms - 67[0m
 [32m[nodemon] restarting due to changes...[39m
 [32m[nodemon] restarting due to changes...[39m
 [32m[nodemon] starting `node src/server.js`[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
+{"level":"info","message":"MongoDB connected","time":"2026-05-03T05:00:42.465Z"}
+{"level":"info","message":"LocalMarket API listening on port 5000","time":"2026-05-03T05:00:42.488Z"}
+[0mGET /api/v1/auth/me [32m200[0m 26.783 ms - 460[0m
+[0mGET /api/v1/shops/nearby?lat=37.4219983&lng=-122.084&radiusKm=10 [36m304[0m 18.500 ms - -[0m
+[0mGET /api/v1/products/search?category=grocery&limit=50 [36m304[0m 12.889 ms - -[0m
+[0mGET /api/v1/auth/me [36m304[0m 3.328 ms - -[0m
+[0mGET /api/v1/shops/nearby?lat=37.4219983&lng=-122.084&radiusKm=10 [36m304[0m 12.172 ms - -[0m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `node src/server.js`[39m
+{"level":"info","message":"MongoDB connected","time":"2026-05-03T05:14:12.259Z"}
+{"level":"info","message":"LocalMarket API listening on port 5000","time":"2026-05-03T05:14:12.287Z"}
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `node src/server.js`[39m
+{"level":"info","message":"MongoDB connected","time":"2026-05-03T05:14:55.264Z"}
+{"level":"info","message":"LocalMarket API listening on port 5000","time":"2026-05-03T05:14:55.290Z"}
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `node src/server.js`[39m
+{"level":"info","message":"MongoDB connected","time":"2026-05-03T05:15:13.552Z"}
+{"level":"info","message":"LocalMarket API listening on port 5000","time":"2026-05-03T05:15:13.600Z"}
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `node src/server.js`[39m
+{"level":"info","message":"MongoDB connected","time":"2026-05-03T05:15:37.883Z"}
+{"level":"info","message":"LocalMarket API listening on port 5000","time":"2026-05-03T05:15:37.902Z"}
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `node src/server.js`[39m
+{"level":"info","message":"MongoDB connected","time":"2026-05-03T05:15:54.442Z"}
+{"level":"info","message":"LocalMarket API listening on port 5000","time":"2026-05-03T05:15:54.462Z"}
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `node src/server.js`[39m
+{"level":"info","message":"MongoDB connected","time":"2026-05-03T05:16:45.375Z"}
+{"level":"info","message":"LocalMarket API listening on port 5000","time":"2026-05-03T05:16:45.396Z"}
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `node src/server.js`[39m
+{"level":"info","message":"MongoDB connected","time":"2026-05-03T05:16:52.408Z"}
+{"level":"info","message":"LocalMarket API listening on port 5000","time":"2026-05-03T05:16:52.429Z"}
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `node src/server.js`[39m
+{"level":"info","message":"MongoDB connected","time":"2026-05-03T05:18:53.039Z"}
+{"level":"info","message":"LocalMarket API listening on port 5000","time":"2026-05-03T05:18:53.062Z"}
+[0mGET /api/v1/auth/me [36m304[0m 30.765 ms - -[0m
+[0mGET /api/v1/shops/nearby?lat=37.4219983&lng=-122.084&radiusKm=10 [36m304[0m 19.726 ms - -[0m
+[0mGET /api/v1/auth/me [36m304[0m 4.485 ms - -[0m
+[0mGET /api/v1/shops/nearby?lat=37.4219983&lng=-122.084&radiusKm=10 [36m304[0m 8.410 ms - -[0m
+[0mGET /api/v1/auth/me [33m401[0m 4.905 ms - 43[0m
+LocalMarket OTP for customer@localmarket.test: 123456
+[0mPOST /api/v1/auth/otp/request [32m200[0m 8.552 ms - 99[0m
+[0mPOST /api/v1/auth/otp/verify [32m200[0m 17.641 ms - 667[0m
+[0mGET /api/v1/shops/nearby?lat=37.4219983&lng=-122.084&radiusKm=10 [36m304[0m 12.081 ms - -[0m
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `node src/server.js`[39m
+{"level":"info","message":"MongoDB connected","time":"2026-05-03T05:34:56.921Z"}
+{"level":"info","message":"LocalMarket API listening on port 5000","time":"2026-05-03T05:34:56.945Z"}
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `node src/server.js`[39m
+{"level":"info","message":"MongoDB connected","time":"2026-05-03T05:35:25.657Z"}
+{"level":"info","message":"LocalMarket API listening on port 5000","time":"2026-05-03T05:35:25.694Z"}
+[0mGET /health [32m200[0m 15.935 ms - 67[0m
 [32m[nodemon] restarting due to changes...[39m
 [32m[nodemon] restarting due to changes...[39m
 [32m[nodemon] starting `node src/server.js`[39m
-{"level":"info","message":"MongoDB connected","time":"2026-05-02T20:51:57.650Z"}
-{"level":"info","message":"LocalMarket API listening on port 5000","time":"2026-05-02T20:51:57.674Z"}
-[0mGET /health [32m200[0m 40.481 ms - 67[0m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
+{"level":"info","message":"MongoDB connected","time":"2026-05-03T05:36:46.730Z"}
+{"level":"info","message":"LocalMarket API listening on port 5000","time":"2026-05-03T05:36:46.759Z"}
+[0mGET /health [32m200[0m 6.605 ms - 67[0m
 [32m[nodemon] restarting due to changes...[39m
 [32m[nodemon] restarting due to changes...[39m
 [32m[nodemon] starting `node src/server.js`[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] starting `node src/server.js`[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] starting `node src/server.js`[39m
-{"level":"info","message":"MongoDB connected","time":"2026-05-02T20:55:22.582Z"}
-{"level":"info","message":"LocalMarket API listening on port 5000","time":"2026-05-02T20:55:22.607Z"}
-[32m[nodemon] restarting due to changes...[39m
+{"level":"info","message":"MongoDB connected","time":"2026-05-03T05:37:04.446Z"}
+{"level":"info","message":"LocalMarket API listening on port 5000","time":"2026-05-03T05:37:04.473Z"}
+[0mGET /api/v1/auth/me [32m200[0m 26.215 ms - 460[0m
+[0mGET /api/v1/shops/nearby?lat=37.4219983&lng=-122.084&radiusKm=10 [36m304[0m 23.175 ms - -[0m
+[0mGET /api/v1/auth/me [36m304[0m 5.867 ms - -[0m
+[0mGET /api/v1/shops/nearby?lat=37.4219983&lng=-122.084&radiusKm=10 [36m304[0m 14.503 ms - -[0m
+[0mGET /api/v1/products/search?shop=69f662ae778721ff5aa9f0b6&limit=20 [32m200[0m 14.797 ms - -[0m
+[0mGET /api/v1/shops/nearby?lat=37.4219983&lng=-122.084&radiusKm=10 [36m304[0m 10.136 ms - -[0m
+[0mGET /api/v1/shops/nearby?lat=37.4219983&lng=-122.084&radiusKm=10 [36m304[0m 7.743 ms - -[0m
 [32m[nodemon] restarting due to changes...[39m
 [32m[nodemon] starting `node src/server.js`[39m
-{"level":"info","message":"MongoDB connected","time":"2026-05-02T20:56:02.384Z"}
-{"level":"info","message":"LocalMarket API listening on port 5000","time":"2026-05-02T20:56:02.417Z"}
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] starting `node src/server.js`[39m
-{"level":"info","message":"MongoDB connected","time":"2026-05-02T20:58:03.586Z"}
-{"level":"info","message":"LocalMarket API listening on port 5000","time":"2026-05-02T20:58:03.683Z"}
+{"level":"info","message":"MongoDB connected","time":"2026-05-03T05:41:18.785Z"}
+{"level":"info","message":"LocalMarket API listening on port 5000","time":"2026-05-03T05:41:18.811Z"}
+[0mGET /api/v1/shops/nearby?lat=37.4219983&lng=-122.084&radiusKm=10 [36m304[0m 62.807 ms - -[0m
 [32m[nodemon] restarting due to changes...[39m
 [32m[nodemon] starting `node src/server.js`[39m
-{"level":"info","message":"MongoDB connected","time":"2026-05-02T20:59:34.026Z"}
-{"level":"info","message":"LocalMarket API listening on port 5000","time":"2026-05-02T20:59:34.057Z"}
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] starting `node src/server.js`[39m
-{"level":"info","message":"MongoDB connected","time":"2026-05-02T20:59:41.663Z"}
-{"level":"info","message":"LocalMarket API listening on port 5000","time":"2026-05-02T20:59:41.694Z"}
-[0mGET /health [32m200[0m 13.967 ms - 67[0m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] starting `node src/server.js`[39m
-{"level":"info","message":"MongoDB connected","time":"2026-05-02T21:00:31.917Z"}
-{"level":"info","message":"LocalMarket API listening on port 5000","time":"2026-05-02T21:00:31.937Z"}
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] starting `node src/server.js`[39m
-{"level":"info","message":"MongoDB connected","time":"2026-05-02T21:00:36.503Z"}
-{"level":"info","message":"LocalMarket API listening on port 5000","time":"2026-05-02T21:00:36.535Z"}
-[0mGET /health [32m200[0m 16.232 ms - 67[0m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
+{"level":"info","message":"MongoDB connected","time":"2026-05-03T05:42:00.297Z"}
+{"level":"info","message":"LocalMarket API listening on port 5000","time":"2026-05-03T05:42:00.343Z"}
 [32m[nodemon] restarting due to changes...[39m
 [32m[nodemon] restarting due to changes...[39m
 [32m[nodemon] starting `node src/server.js`[39m
 [32m[nodemon] restarting due to changes...[39m
 [32m[nodemon] restarting due to changes...[39m
 [32m[nodemon] starting `node src/server.js`[39m
-{"level":"info","message":"MongoDB connected","time":"2026-05-02T21:05:38.631Z"}
-{"level":"info","message":"LocalMarket API listening on port 5000","time":"2026-05-02T21:05:38.656Z"}
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] starting `node src/server.js`[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] starting `node src/server.js`[39m
-{"level":"info","message":"MongoDB connected","time":"2026-05-02T21:05:48.796Z"}
-{"level":"info","message":"LocalMarket API listening on port 5000","time":"2026-05-02T21:05:48.831Z"}
+{"level":"info","message":"MongoDB connected","time":"2026-05-03T05:45:35.009Z"}
+{"level":"info","message":"LocalMarket API listening on port 5000","time":"2026-05-03T05:45:35.040Z"}
 [32m[nodemon] restarting due to changes...[39m
 [32m[nodemon] restarting due to changes...[39m
 [32m[nodemon] starting `node src/server.js`[39m
-{"level":"info","message":"MongoDB connected","time":"2026-05-02T21:07:40.010Z"}
-{"level":"info","message":"LocalMarket API listening on port 5000","time":"2026-05-02T21:07:40.073Z"}
+{"level":"info","message":"MongoDB connected","time":"2026-05-03T05:46:09.662Z"}
+{"level":"info","message":"LocalMarket API listening on port 5000","time":"2026-05-03T05:46:09.687Z"}
+[32m[nodemon] restarting due to changes...[39m
+[32m[nodemon] starting `node src/server.js`[39m
+{"level":"info","message":"MongoDB connected","time":"2026-05-03T05:57:11.228Z"}
+{"level":"info","message":"LocalMarket API listening on port 5000","time":"2026-05-03T05:57:11.258Z"}
 [32m[nodemon] restarting due to changes...[39m
 [32m[nodemon] restarting due to changes...[39m
 [32m[nodemon] starting `node src/server.js`[39m
-{"level":"info","message":"MongoDB connected","time":"2026-05-02T21:08:14.557Z"}
-{"level":"info","message":"LocalMarket API listening on port 5000","time":"2026-05-02T21:08:14.579Z"}
+{"level":"info","message":"MongoDB connected","time":"2026-05-03T05:57:29.285Z"}
+{"level":"info","message":"LocalMarket API listening on port 5000","time":"2026-05-03T05:57:29.320Z"}
 [32m[nodemon] restarting due to changes...[39m
 [32m[nodemon] starting `node src/server.js`[39m
-{"level":"info","message":"MongoDB connected","time":"2026-05-02T21:08:33.624Z"}
-{"level":"info","message":"LocalMarket API listening on port 5000","time":"2026-05-02T21:08:33.665Z"}
-[0mGET /health [32m200[0m 23.879 ms - 67[0m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
+{"level":"info","message":"MongoDB connected","time":"2026-05-03T05:57:42.749Z"}
+{"level":"info","message":"LocalMarket API listening on port 5000","time":"2026-05-03T05:57:42.772Z"}
 [32m[nodemon] restarting due to changes...[39m
 [32m[nodemon] starting `node src/server.js`[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] starting `node src/server.js`[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] starting `node src/server.js`[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] starting `node src/server.js`[39m
-[32m[nodemon] restarting due to changes...[39m
-{"level":"info","message":"MongoDB connected","time":"2026-05-02T21:11:21.908Z"}
-{"level":"info","message":"LocalMarket API listening on port 5000","time":"2026-05-02T21:11:22.765Z"}
-[32m[nodemon] starting `node src/server.js`[39m
-{"level":"info","message":"MongoDB connected","time":"2026-05-02T21:11:54.324Z"}
-{"level":"info","message":"LocalMarket API listening on port 5000","time":"2026-05-02T21:11:54.408Z"}
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] starting `node src/server.js`[39m
-{"level":"info","message":"MongoDB connected","time":"2026-05-02T21:12:16.552Z"}
-{"level":"info","message":"LocalMarket API listening on port 5000","time":"2026-05-02T21:12:16.577Z"}
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] restarting due to changes...[39m
-[32m[nodemon] starting `node src/server.js`[39m
-{"level":"info","message":"MongoDB connected","time":"2026-05-02T21:13:20.724Z"}
-{"level":"info","message":"LocalMarket API listening on port 5000","time":"2026-05-02T21:13:20.797Z"}
+{"level":"info","message":"MongoDB connected","time":"2026-05-03T05:57:54.329Z"}
+{"level":"info","message":"LocalMarket API listening on port 5000","time":"2026-05-03T05:57:54.356Z"}

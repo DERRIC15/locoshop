@@ -1,76 +1,130 @@
+env: load .env
+env: export EXPO_PUBLIC_API_URL EXPO_PUBLIC_GOOGLE_MAPS_API_KEY
 Starting project at D:\projpitcrew\locoshop\mobile
 Starting Metro Bundler
 warning: Bundler cache is empty, rebuilding (this may take a minute)
 Waiting on http://localhost:8081
 Logs for your project will appear below.
 Android .\index.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
-Android .\index.js ░░░░░░░░░░░░░░░░  1.0% (1/1)
-Android .\index.js ▓░░░░░░░░░░░░░░░  9.0% (3/9)
-Android .\index.js ▓░░░░░░░░░░░░░░░  9.5% (11/77)
-Android .\index.js ▓░░░░░░░░░░░░░░░  9.5% ( 29/194)
-Android .\index.js ▓░░░░░░░░░░░░░░░  9.5% ( 47/206)
-Android .\index.js ▓░░░░░░░░░░░░░░░  9.5% ( 71/241)
-Android .\index.js ▓░░░░░░░░░░░░░░░ 11.2% ( 89/277)
-Android .\index.js ▓░░░░░░░░░░░░░░░ 11.4% (102/302)
-Android .\index.js ▓▓░░░░░░░░░░░░░░ 12.9% (118/329)
-Android .\index.js ▓▓░░░░░░░░░░░░░░ 13.6% (131/355)
-Android .\index.js ▓▓░░░░░░░░░░░░░░ 15.1% (144/370)
-Android .\index.js ▓▓░░░░░░░░░░░░░░ 17.2% (161/388)
-Android .\index.js ▓▓▓░░░░░░░░░░░░░ 19.1% (174/398)
-Android .\index.js ▓▓▓░░░░░░░░░░░░░ 19.8% (179/402)
-Android .\index.js ▓▓▓░░░░░░░░░░░░░ 21.1% (186/405)
-Android .\index.js ▓▓▓░░░░░░░░░░░░░ 23.3% (198/410)
-Android .\index.js ▓▓▓░░░░░░░░░░░░░ 24.5% (210/424)
-Android .\index.js ▓▓▓▓░░░░░░░░░░░░ 25.0% (216/432)
-Android .\index.js ▓▓▓▓░░░░░░░░░░░░ 26.2% (221/432)
-Android .\index.js ▓▓▓▓░░░░░░░░░░░░ 27.5% (227/433)
-Android .\index.js ▓▓▓▓░░░░░░░░░░░░ 27.7% (228/433)
-Android .\index.js ▓▓▓▓░░░░░░░░░░░░ 29.8% (239/438)
-Android .\index.js ▓▓▓▓░░░░░░░░░░░░ 30.6% (245/443)
-Android .\index.js ▓▓▓▓▓░░░░░░░░░░░ 31.7% (251/446)
-Android .\index.js ▓▓▓▓▓░░░░░░░░░░░ 33.2% (258/448)
-Android .\index.js ▓▓▓▓▓░░░░░░░░░░░ 34.5% (269/458)
-Android .\index.js ▓▓▓▓▓░░░░░░░░░░░ 36.3% (276/458)
-Android .\index.js ▓▓▓▓▓░░░░░░░░░░░ 36.3% (293/527)
-Android .\index.js ▓▓▓▓▓░░░░░░░░░░░ 36.3% (306/530)
-Android .\index.js ▓▓▓▓▓░░░░░░░░░░░ 36.3% (318/537)
-Android .\index.js ▓▓▓▓▓░░░░░░░░░░░ 36.3% (324/546)
-Android .\index.js ▓▓▓▓▓░░░░░░░░░░░ 36.3% (336/575)
-Android .\index.js ▓▓▓▓▓░░░░░░░░░░░ 36.3% (353/586)
-Android .\index.js ▓▓▓▓▓░░░░░░░░░░░ 37.2% (366/606)
-Android .\index.js ▓▓▓▓▓▓░░░░░░░░░░ 38.3% (383/619)
-Android .\index.js ▓▓▓▓▓▓░░░░░░░░░░ 38.8% (395/634)
-Android .\index.js ▓▓▓▓▓▓░░░░░░░░░░ 39.4% (408/650)
-Android .\index.js ▓▓▓▓▓▓░░░░░░░░░░ 42.0% (425/656)
-Android .\index.js ▓▓▓▓▓▓▓░░░░░░░░░ 44.3% (438/658)
-Android .\index.js ▓▓▓▓▓▓▓░░░░░░░░░ 45.5% (444/658)
-Android .\index.js ▓▓▓▓▓▓▓░░░░░░░░░ 45.6% (449/665)
-Android .\index.js ▓▓▓▓▓▓▓░░░░░░░░░ 46.1% (453/667)
-Android .\index.js ▓▓▓▓▓▓▓░░░░░░░░░ 46.5% (455/667)
-Android .\index.js ▓▓▓▓▓▓▓░░░░░░░░░ 46.7% (456/667)
-Android .\index.js ▓▓▓▓▓▓▓░░░░░░░░░ 47.2% (462/683)
-Android .\index.js ▓▓▓▓▓▓▓░░░░░░░░░ 47.2% (468/689)
-Android .\index.js ▓▓▓▓▓▓▓░░░░░░░░░ 48.1% (479/691)
-Android .\index.js ▓▓▓▓▓▓▓░░░░░░░░░ 48.3% (492/709)
-Android .\index.js ▓▓▓▓▓▓▓░░░░░░░░░ 48.5% (498/715)
-Android .\index.js ▓▓▓▓▓▓▓░░░░░░░░░ 48.5% (510/771)
-Android .\index.js ▓▓▓▓▓▓▓░░░░░░░░░ 48.5% (521/796)
-Android .\index.js ▓▓▓▓▓▓▓░░░░░░░░░ 48.5% (533/800)
-Android .\index.js ▓▓▓▓▓▓▓░░░░░░░░░ 48.5% (539/809)
-Android .\index.js ▓▓▓▓▓▓▓░░░░░░░░░ 48.5% (541/809)
-Android .\index.js ▓▓▓▓▓▓▓░░░░░░░░░ 48.5% (545/809)
-Android .\index.js ▓▓▓▓▓▓▓░░░░░░░░░ 48.5% (551/810)
-Android .\index.js ▓▓▓▓▓▓▓░░░░░░░░░ 48.5% (552/810)
-Android .\index.js ▓▓▓▓▓▓▓░░░░░░░░░ 48.5% (557/815)
-Android .\index.js ▓▓▓▓▓▓▓░░░░░░░░░ 48.5% (558/815)
-Android .\index.js ▓▓▓▓▓▓▓░░░░░░░░░ 48.5% (563/819)
-Android .\index.js ▓▓▓▓▓▓▓░░░░░░░░░ 48.5% (563/820)
-Android .\index.js ▓▓▓▓▓▓▓░░░░░░░░░ 48.5% (564/820)
-Android .\index.js ▓▓▓▓▓▓▓░░░░░░░░░ 48.5% (569/822)
-Android .\index.js ▓▓▓▓▓▓▓░░░░░░░░░ 48.5% (570/822)
-Android .\index.js ▓▓▓▓▓▓▓░░░░░░░░░ 48.9% (575/822)
-Android .\index.js ▓▓▓▓▓▓▓░░░░░░░░░ 49.1% (576/822)
-Android .\index.js ▓▓▓▓▓▓▓░░░░░░░░░ 49.8% (581/823)
-Android .\index.js ▓▓▓▓▓▓▓▓░░░░░░░░ 50.0% (582/823)
-Android .\index.js ▓▓▓▓▓▓▓▓░░░░░░░░ 50.7% (587/824)
-Android .\index.js ▓▓▓▓▓▓▓▓░░░░░░░░ 50.9% (588/824)
+Android .\index.js ▓▓▓▓▓▓▓▓░░░░░░░░ 52.2% (13/18)
+Android .\index.js ▓▓▓▓▓▓▓▓▓░░░░░░░ 61.2% (291/496)
+Android .\index.js ▓▓▓▓▓▓▓▓▓▓▓░░░░░ 70.4% (738/971)
+Android .\index.js ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░ 99.8% (1240/1241)
+Android Bundled 15036ms index.js (1241 modules)
+ WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22 Please use `getApp()` instead.
+ WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22. Method called was `requestPermission`. Please use `requestPermission()` instead.
+ WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22. Method called was `AuthorizationStatus`. Please use `AuthorizationStatus` instead.
+ WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22 Please use `getApp()` instead.
+ WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22. Method called was `getToken`. Please use `getToken()` instead.
+ WARN  SafeAreaView has been deprecated and will be removed in a future release. Please use 'react-native-safe-area-context' instead. See https://github.com/th3rdwave/react-native-safe-area-context
+Android .\index.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
+Android Bundled 85ms index.js (1 module)
+ WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22 Please use `getApp()` instead.
+ WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22. Method called was `requestPermission`. Please use `requestPermission()` instead.
+ WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22. Method called was `AuthorizationStatus`. Please use `AuthorizationStatus` instead.
+ WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22 Please use `getApp()` instead.
+ WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22. Method called was `getToken`. Please use `getToken()` instead.
+ WARN  SafeAreaView has been deprecated and will be removed in a future release. Please use 'react-native-safe-area-context' instead. See https://github.com/th3rdwave/react-native-safe-area-context
+ INFO  Launching DevTools...
+Android .\index.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
+Android Bundled 110ms index.js (1 module)
+ WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22 Please use `getApp()` instead.
+ WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22. Method called was `requestPermission`. Please use `requestPermission()` instead.
+ WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22. Method called was `AuthorizationStatus`. Please use `AuthorizationStatus` instead.
+ WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22 Please use `getApp()` instead.
+ WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22. Method called was `getToken`. Please use `getToken()` instead.
+ WARN  SafeAreaView has been deprecated and will be removed in a future release. Please use 'react-native-safe-area-context' instead. See https://github.com/th3rdwave/react-native-safe-area-context
+Android .\index.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
+Android Bundled 63ms index.js (1 module)
+Android .\index.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
+Android Bundled 73ms index.js (1 module)
+Android .\index.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
+Android Bundled 117ms index.js (1 module)
+Android .\index.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
+Android Bundled 319ms index.js (1 module)
+Android .\index.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
+Android Bundled 81ms index.js (1 module)
+Unable to resolve "react-native-webview" from "src\components\FreeMap.js"
+[0m [90m 1 |[39m [36mimport[39m [33mReact[39m [36mfrom[39m [32m'react'[39m[33m;[39m
+ [90m 2 |[39m [36mimport[39m { [33mStyleSheet[39m[33m,[39m [33mView[39m } [36mfrom[39m [32m'react-native'[39m[33m;[39m
+[31m[1m>[22m[39m[90m 3 |[39m [36mimport[39m { [33mWebView[39m } [36mfrom[39m [32m'react-native-webview'[39m[33m;[39m
+ [90m   |[39m                          [31m[1m^[22m[39m
+ [90m 4 |[39m
+ [90m 5 |[39m [36mexport[39m [36mfunction[39m [33mFreeMap[39m({ location[33m,[39m shops[33m,[39m onSelectShop[33m,[39m style }) {
+ [90m 6 |[39m   [90m// Create HTML for Leaflet + OpenStreetMap[39m[0m
+
+Import stack:
+
+ src\components\FreeMap.js
+ | import "react-native-webview"
+
+ src\screens\customer\HomeScreen.js
+ | import "../../components/FreeMap"
+
+ src\navigation\CustomerTabs.js
+ | import "../screens/customer/HomeScreen"
+
+ src\navigation\RootNavigator.js
+ | import "./CustomerTabs"
+
+ App.js
+ | import "./src/navigation/RootNavigator"
+
+ index.js
+ | import "./App"
+
+ 
+ | import "./index"
+
+ ERROR  [Error: UnableToResolveError Unable to resolve module react-native-webview from D:\projpitcrew\locoshop\mobile\src\components\FreeMap.js: react-native-webview could not be found within the project or in these directories:
+  node_modules
+  ..\node_modules
+[0m [90m 1 |[39m [36mimport[39m [33mReact[39m [36mfrom[39m [32m'react'[39m[33m;[39m
+ [90m 2 |[39m [36mimport[39m { [33mStyleSheet[39m[33m,[39m [33mView[39m } [36mfrom[39m [32m'react-native'[39m[33m;[39m
+[31m[1m>[22m[39m[90m 3 |[39m [36mimport[39m { [33mWebView[39m } [36mfrom[39m [32m'react-native-webview'[39m[33m;[39m
+ [90m   |[39m                          [31m[1m^[22m[39m
+ [90m 4 |[39m
+ [90m 5 |[39m [36mexport[39m [36mfunction[39m [33mFreeMap[39m({ location[33m,[39m shops[33m,[39m onSelectShop[33m,[39m style }) {
+ [90m 6 |[39m   [90m// Create HTML for Leaflet + OpenStreetMap[39m[0m]
+Unable to resolve "react-native-webview" from "src\components\FreeMap.js"
+[0m [90m 1 |[39m [36mimport[39m [33mReact[39m [36mfrom[39m [32m'react'[39m[33m;[39m
+ [90m 2 |[39m [36mimport[39m { [33mStyleSheet[39m[33m,[39m [33mView[39m } [36mfrom[39m [32m'react-native'[39m[33m;[39m
+[31m[1m>[22m[39m[90m 3 |[39m [36mimport[39m { [33mWebView[39m } [36mfrom[39m [32m'react-native-webview'[39m[33m;[39m
+ [90m   |[39m                          [31m[1m^[22m[39m
+ [90m 4 |[39m
+ [90m 5 |[39m [36mexport[39m [36mfunction[39m [33mFreeMap[39m({ location[33m,[39m shops[33m,[39m onSelectShop[33m,[39m style }) {
+ [90m 6 |[39m   [90m// Create HTML for Leaflet + OpenStreetMap[39m[0m
+
+Import stack:
+
+ src\components\FreeMap.js
+ | import "react-native-webview"
+
+ src\screens\customer\HomeScreen.js
+ | import "../../components/FreeMap"
+
+ src\navigation\CustomerTabs.js
+ | import "../screens/customer/HomeScreen"
+
+ src\navigation\RootNavigator.js
+ | import "./CustomerTabs"
+
+ App.js
+ | import "./src/navigation/RootNavigator"
+
+ index.js
+ | import "./App"
+
+ 
+ | import "./index"
+
+ ERROR  [Error: UnableToResolveError Unable to resolve module react-native-webview from D:\projpitcrew\locoshop\mobile\src\components\FreeMap.js: react-native-webview could not be found within the project or in these directories:
+  node_modules
+  ..\node_modules
+[0m [90m 1 |[39m [36mimport[39m [33mReact[39m [36mfrom[39m [32m'react'[39m[33m;[39m
+ [90m 2 |[39m [36mimport[39m { [33mStyleSheet[39m[33m,[39m [33mView[39m } [36mfrom[39m [32m'react-native'[39m[33m;[39m
+[31m[1m>[22m[39m[90m 3 |[39m [36mimport[39m { [33mWebView[39m } [36mfrom[39m [32m'react-native-webview'[39m[33m;[39m
+ [90m   |[39m                          [31m[1m^[22m[39m
+ [90m 4 |[39m
+ [90m 5 |[39m [36mexport[39m [36mfunction[39m [33mFreeMap[39m({ location[33m,[39m shops[33m,[39m onSelectShop[33m,[39m style }) {
+ [90m 6 |[39m   [90m// Create HTML for Leaflet + OpenStreetMap[39m[0m]
