@@ -9,15 +9,24 @@ const cartSlice = createSlice({
   reducers: {
     addToCart: (state, action) => {
       const product = action.payload;
-      if (state.shop && state.shop._id !== product.shop._id && state.shop !== product.shop) {
+      const rawShop = product.shop;
+      const productShop = typeof rawShop === 'string' ? {
+        _id: rawShop,
+        name: product.shopName || 'Selected Shop'
+      } : rawShop || {
+        _id: 'd-shops',
+        name: 'D Shops'
+      };
+
+      if (state.shop && state.shop._id !== productShop._id) {
         state.items = [];
       }
-      state.shop = product.shop;
+      state.shop = productShop;
       const existing = state.items.find((item) => item.product._id === product._id);
       if (existing) {
         existing.quantity += 1;
       } else {
-        state.items.push({ product, quantity: 1 });
+        state.items.push({ product: { ...product, shop: productShop }, quantity: 1 });
       }
     },
     updateQuantity: (state, action) => {

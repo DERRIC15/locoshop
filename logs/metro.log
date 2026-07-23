@@ -1,130 +1,18 @@
 env: load .env
-env: export EXPO_PUBLIC_API_URL EXPO_PUBLIC_GOOGLE_MAPS_API_KEY
+env: export EXPO_PUBLIC_GOOGLE_MAPS_API_KEY
 Starting project at D:\projpitcrew\locoshop\mobile
 Starting Metro Bundler
 warning: Bundler cache is empty, rebuilding (this may take a minute)
 Waiting on http://localhost:8081
 Logs for your project will appear below.
 Android .\index.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
-Android .\index.js ▓▓▓▓▓▓▓▓░░░░░░░░ 52.2% (13/18)
-Android .\index.js ▓▓▓▓▓▓▓▓▓░░░░░░░ 61.2% (291/496)
-Android .\index.js ▓▓▓▓▓▓▓▓▓▓▓░░░░░ 70.4% (738/971)
-Android .\index.js ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░ 99.8% (1240/1241)
-Android Bundled 15036ms index.js (1241 modules)
- WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22 Please use `getApp()` instead.
- WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22. Method called was `requestPermission`. Please use `requestPermission()` instead.
- WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22. Method called was `AuthorizationStatus`. Please use `AuthorizationStatus` instead.
- WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22 Please use `getApp()` instead.
- WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22. Method called was `getToken`. Please use `getToken()` instead.
- WARN  SafeAreaView has been deprecated and will be removed in a future release. Please use 'react-native-safe-area-context' instead. See https://github.com/th3rdwave/react-native-safe-area-context
+Android .\index.js ▓▓░░░░░░░░░░░░░░ 14.1% ( 10/111)
+Android .\index.js ▓▓▓▓░░░░░░░░░░░░ 28.4% (169/317)
+Android .\index.js ▓▓▓▓▓▓▓▓░░░░░░░░ 53.4% (443/606)
+Android .\index.js ▓▓▓▓▓▓▓▓▓▓▓░░░░░ 70.2% (753/967)
+Android .\index.js ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░ 99.8% (1218/1219)
+Android Bundled 18209ms index.js (1219 modules)
 Android .\index.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
-Android Bundled 85ms index.js (1 module)
- WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22 Please use `getApp()` instead.
- WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22. Method called was `requestPermission`. Please use `requestPermission()` instead.
- WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22. Method called was `AuthorizationStatus`. Please use `AuthorizationStatus` instead.
- WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22 Please use `getApp()` instead.
- WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22. Method called was `getToken`. Please use `getToken()` instead.
- WARN  SafeAreaView has been deprecated and will be removed in a future release. Please use 'react-native-safe-area-context' instead. See https://github.com/th3rdwave/react-native-safe-area-context
- INFO  Launching DevTools...
+Android Bundled 95ms index.js (1 module)
 Android .\index.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
-Android Bundled 110ms index.js (1 module)
- WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22 Please use `getApp()` instead.
- WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22. Method called was `requestPermission`. Please use `requestPermission()` instead.
- WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22. Method called was `AuthorizationStatus`. Please use `AuthorizationStatus` instead.
- WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22 Please use `getApp()` instead.
- WARN  This method is deprecated (as well as all React Native Firebase namespaced API) and will be removed in the next major release as part of move to match Firebase Web modular SDK API. Please see migration guide for more details: https://rnfirebase.io/migrating-to-v22. Method called was `getToken`. Please use `getToken()` instead.
- WARN  SafeAreaView has been deprecated and will be removed in a future release. Please use 'react-native-safe-area-context' instead. See https://github.com/th3rdwave/react-native-safe-area-context
-Android .\index.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
-Android Bundled 63ms index.js (1 module)
-Android .\index.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
-Android Bundled 73ms index.js (1 module)
-Android .\index.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
-Android Bundled 117ms index.js (1 module)
-Android .\index.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
-Android Bundled 319ms index.js (1 module)
-Android .\index.js ░░░░░░░░░░░░░░░░  0.0% (0/1)
-Android Bundled 81ms index.js (1 module)
-Unable to resolve "react-native-webview" from "src\components\FreeMap.js"
-[0m [90m 1 |[39m [36mimport[39m [33mReact[39m [36mfrom[39m [32m'react'[39m[33m;[39m
- [90m 2 |[39m [36mimport[39m { [33mStyleSheet[39m[33m,[39m [33mView[39m } [36mfrom[39m [32m'react-native'[39m[33m;[39m
-[31m[1m>[22m[39m[90m 3 |[39m [36mimport[39m { [33mWebView[39m } [36mfrom[39m [32m'react-native-webview'[39m[33m;[39m
- [90m   |[39m                          [31m[1m^[22m[39m
- [90m 4 |[39m
- [90m 5 |[39m [36mexport[39m [36mfunction[39m [33mFreeMap[39m({ location[33m,[39m shops[33m,[39m onSelectShop[33m,[39m style }) {
- [90m 6 |[39m   [90m// Create HTML for Leaflet + OpenStreetMap[39m[0m
-
-Import stack:
-
- src\components\FreeMap.js
- | import "react-native-webview"
-
- src\screens\customer\HomeScreen.js
- | import "../../components/FreeMap"
-
- src\navigation\CustomerTabs.js
- | import "../screens/customer/HomeScreen"
-
- src\navigation\RootNavigator.js
- | import "./CustomerTabs"
-
- App.js
- | import "./src/navigation/RootNavigator"
-
- index.js
- | import "./App"
-
- 
- | import "./index"
-
- ERROR  [Error: UnableToResolveError Unable to resolve module react-native-webview from D:\projpitcrew\locoshop\mobile\src\components\FreeMap.js: react-native-webview could not be found within the project or in these directories:
-  node_modules
-  ..\node_modules
-[0m [90m 1 |[39m [36mimport[39m [33mReact[39m [36mfrom[39m [32m'react'[39m[33m;[39m
- [90m 2 |[39m [36mimport[39m { [33mStyleSheet[39m[33m,[39m [33mView[39m } [36mfrom[39m [32m'react-native'[39m[33m;[39m
-[31m[1m>[22m[39m[90m 3 |[39m [36mimport[39m { [33mWebView[39m } [36mfrom[39m [32m'react-native-webview'[39m[33m;[39m
- [90m   |[39m                          [31m[1m^[22m[39m
- [90m 4 |[39m
- [90m 5 |[39m [36mexport[39m [36mfunction[39m [33mFreeMap[39m({ location[33m,[39m shops[33m,[39m onSelectShop[33m,[39m style }) {
- [90m 6 |[39m   [90m// Create HTML for Leaflet + OpenStreetMap[39m[0m]
-Unable to resolve "react-native-webview" from "src\components\FreeMap.js"
-[0m [90m 1 |[39m [36mimport[39m [33mReact[39m [36mfrom[39m [32m'react'[39m[33m;[39m
- [90m 2 |[39m [36mimport[39m { [33mStyleSheet[39m[33m,[39m [33mView[39m } [36mfrom[39m [32m'react-native'[39m[33m;[39m
-[31m[1m>[22m[39m[90m 3 |[39m [36mimport[39m { [33mWebView[39m } [36mfrom[39m [32m'react-native-webview'[39m[33m;[39m
- [90m   |[39m                          [31m[1m^[22m[39m
- [90m 4 |[39m
- [90m 5 |[39m [36mexport[39m [36mfunction[39m [33mFreeMap[39m({ location[33m,[39m shops[33m,[39m onSelectShop[33m,[39m style }) {
- [90m 6 |[39m   [90m// Create HTML for Leaflet + OpenStreetMap[39m[0m
-
-Import stack:
-
- src\components\FreeMap.js
- | import "react-native-webview"
-
- src\screens\customer\HomeScreen.js
- | import "../../components/FreeMap"
-
- src\navigation\CustomerTabs.js
- | import "../screens/customer/HomeScreen"
-
- src\navigation\RootNavigator.js
- | import "./CustomerTabs"
-
- App.js
- | import "./src/navigation/RootNavigator"
-
- index.js
- | import "./App"
-
- 
- | import "./index"
-
- ERROR  [Error: UnableToResolveError Unable to resolve module react-native-webview from D:\projpitcrew\locoshop\mobile\src\components\FreeMap.js: react-native-webview could not be found within the project or in these directories:
-  node_modules
-  ..\node_modules
-[0m [90m 1 |[39m [36mimport[39m [33mReact[39m [36mfrom[39m [32m'react'[39m[33m;[39m
- [90m 2 |[39m [36mimport[39m { [33mStyleSheet[39m[33m,[39m [33mView[39m } [36mfrom[39m [32m'react-native'[39m[33m;[39m
-[31m[1m>[22m[39m[90m 3 |[39m [36mimport[39m { [33mWebView[39m } [36mfrom[39m [32m'react-native-webview'[39m[33m;[39m
- [90m   |[39m                          [31m[1m^[22m[39m
- [90m 4 |[39m
- [90m 5 |[39m [36mexport[39m [36mfunction[39m [33mFreeMap[39m({ location[33m,[39m shops[33m,[39m onSelectShop[33m,[39m style }) {
- [90m 6 |[39m   [90m// Create HTML for Leaflet + OpenStreetMap[39m[0m]
+Android Bundled 178ms index.js (1 module)

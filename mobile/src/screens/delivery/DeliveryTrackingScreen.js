@@ -9,6 +9,7 @@ import { OrderCard } from '../../components/OrderCard';
 import { Screen } from '../../components/Screen';
 import { TrackingMap } from '../../components/TrackingMap';
 import { colors } from '../../theme/colors';
+import { spacing } from '../../theme/spacing';
 
 export function DeliveryTrackingScreen() {
   const watcherRef = useRef(null);
@@ -107,8 +108,18 @@ export function DeliveryTrackingScreen() {
   };
 
   return (
-    <Screen refreshControl={<RefreshControl refreshing={loading} onRefresh={loadOrders} />}>
-      <Text style={styles.title}>Delivery tracking</Text>
+    <Screen refreshControl={<RefreshControl refreshing={loading} onRefresh={loadOrders} />} withPadding={false} backgroundColor="#F6F8FB">
+      <View style={styles.hero}>
+        <View style={styles.heroGlow} />
+        <Text style={styles.kicker}>RIDER INTELLIGENCE</Text>
+        <Text style={styles.title}>Delivery cockpit</Text>
+        <View style={styles.earningsRow}>
+          <Metric label="Today" value="Rs 840" />
+          <Metric label="Active" value={orders.length} />
+          <Metric label="Route" value="Smart" />
+        </View>
+      </View>
+      <View style={styles.content}>
       {activeOrder && tracking ? (
         <View style={styles.active}>
           <TrackingMap tracking={tracking.tracking} shop={tracking.shop} deliveryAddress={tracking.deliveryAddress} style={styles.map} />
@@ -126,16 +137,78 @@ export function DeliveryTrackingScreen() {
       ) : (
         <EmptyState title="No assigned deliveries" message="Accepted shop orders assigned to this delivery account will show here." />
       )}
+      </View>
     </Screen>
   );
 }
 
+function Metric({ label, value }) {
+  return (
+    <View style={styles.metric}>
+      <Text style={styles.metricValue}>{value}</Text>
+      <Text style={styles.metricLabel}>{label}</Text>
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
-  title: {
-    color: colors.ink,
-    fontSize: 28,
+  hero: {
+    minHeight: 204,
+    padding: spacing.gutter,
+    justifyContent: 'flex-end',
+    backgroundColor: colors.midnight,
+    borderBottomLeftRadius: 34,
+    borderBottomRightRadius: 34,
+    overflow: 'hidden'
+  },
+  heroGlow: {
+    position: 'absolute',
+    top: -90,
+    right: -60,
+    width: 220,
+    height: 220,
+    borderRadius: 110,
+    backgroundColor: 'rgba(6,182,212,0.28)'
+  },
+  kicker: {
+    color: '#A5F3FC',
+    fontSize: 10,
     fontWeight: '900',
-    marginBottom: 14
+    letterSpacing: 1.4
+  },
+  title: {
+    color: colors.surface,
+    fontSize: 30,
+    fontWeight: '900',
+    marginTop: 6
+  },
+  earningsRow: {
+    marginTop: 16,
+    flexDirection: 'row',
+    gap: 10
+  },
+  metric: {
+    flex: 1,
+    minHeight: 58,
+    borderRadius: 18,
+    padding: 10,
+    backgroundColor: 'rgba(255,255,255,0.10)',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.14)'
+  },
+  metricValue: {
+    color: colors.surface,
+    fontSize: 16,
+    fontWeight: '900'
+  },
+  metricLabel: {
+    marginTop: 3,
+    color: '#BAE6FD',
+    fontSize: 10,
+    fontWeight: '800'
+  },
+  content: {
+    padding: spacing.gutter
   },
   subtitle: {
     color: colors.ink,
@@ -148,8 +221,13 @@ const styles = StyleSheet.create({
     backgroundColor: colors.surface,
     borderColor: colors.border,
     borderWidth: 1,
-    borderRadius: 8,
-    padding: 12
+    borderRadius: 24,
+    padding: 12,
+    shadowColor: colors.cyan,
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.10,
+    shadowRadius: 18,
+    elevation: 6
   },
   map: {
     height: 300,

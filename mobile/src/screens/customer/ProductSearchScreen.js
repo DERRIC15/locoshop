@@ -19,12 +19,17 @@ const QUICK_CATEGORIES = [
   { id: 'electronics', name: 'Electronics', icon: 'flashlight-outline' },
 ];
 
-export function ProductSearchScreen() {
+export function ProductSearchScreen({ route }) {
   const dispatch = useDispatch();
-  const [query, setQuery] = useState('');
-  const [category, setCategory] = useState('');
+  const [query, setQuery] = useState(route?.params?.query || '');
+  const [category, setCategory] = useState(route?.params?.category || '');
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (route?.params?.query !== undefined) setQuery(route.params.query);
+    if (route?.params?.category !== undefined) setCategory(route.params.category);
+  }, [route?.params?.query, route?.params?.category]);
 
   useEffect(() => {
     const timer = setTimeout(search, 400);
@@ -49,14 +54,16 @@ export function ProductSearchScreen() {
   };
 
   return (
-    <Screen withPadding={false}>
+    <Screen withPadding={false} backgroundColor="#F6F8FB">
       <View style={styles.header}>
-        <Text style={styles.title}>Search</Text>
+        <View style={styles.headerGlow} />
+        <Text style={styles.kicker}>COMMERCE SEARCH</Text>
+        <Text style={styles.title}>Find anything nearby</Text>
         <Input
           value={query}
           onChangeText={setQuery}
-          placeholder="Search items, shops or brands..."
-          iconLeft={<Ionicons name="search" size={20} color={colors.primary} />}
+          placeholder="Search D Shops..."
+          iconLeft={<Ionicons name="sparkles" size={20} color={colors.primary} />}
         />
 
         <ScrollView
@@ -93,8 +100,13 @@ export function ProductSearchScreen() {
         {products.length > 0 ? (
           <>
             <View style={styles.resultsHeader}>
-              <Text style={styles.resultsTitle}>Found {products.length} items</Text>
-              <Ionicons name="options-outline" size={20} color={colors.slate} />
+              <View>
+                <Text style={styles.resultsTitle}>Found {products.length} live items</Text>
+                <Text style={styles.resultsSubtitle}>Ranked by stock, speed and local demand</Text>
+              </View>
+              <Pressable style={styles.tuneButton}>
+                <Ionicons name="options-outline" size={18} color={colors.surface} />
+              </Pressable>
             </View>
             {products.map((product) => (
               <ProductCard
@@ -137,22 +149,39 @@ export function ProductSearchScreen() {
 
 const styles = StyleSheet.create({
   header: {
-    backgroundColor: colors.surface,
+    backgroundColor: colors.midnight,
     paddingTop: 12,
     paddingHorizontal: spacing.gutter,
-    paddingBottom: 8,
+    paddingBottom: 10,
     borderBottomLeftRadius: 32,
     borderBottomRightRadius: 32,
+    overflow: 'hidden',
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.05,
     shadowRadius: 10,
     elevation: 4,
   },
+  headerGlow: {
+    position: 'absolute',
+    top: -70,
+    right: -36,
+    width: 160,
+    height: 160,
+    borderRadius: 80,
+    backgroundColor: 'rgba(139,92,246,0.30)'
+  },
+  kicker: {
+    color: '#C4B5FD',
+    fontSize: 10,
+    fontWeight: '900',
+    letterSpacing: 1.2,
+    marginBottom: 5,
+  },
   title: {
-    color: colors.ink,
+    color: colors.surface,
     fontSize: 28,
-    fontWeight: '800',
+    fontWeight: '900',
     marginBottom: 16,
     letterSpacing: -0.5,
   },
@@ -195,10 +224,29 @@ const styles = StyleSheet.create({
   },
   resultsTitle: {
     fontSize: 14,
-    fontWeight: '700',
-    color: colors.muted,
+    fontWeight: '900',
+    color: colors.ink,
     textTransform: 'uppercase',
     letterSpacing: 1,
+  },
+  resultsSubtitle: {
+    marginTop: 3,
+    color: colors.slate,
+    fontSize: 12,
+    fontWeight: '700',
+  },
+  tuneButton: {
+    width: 40,
+    height: 40,
+    borderRadius: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: colors.primary,
+    shadowColor: colors.violet,
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0.6,
+    shadowRadius: 12,
+    elevation: 6,
   },
   initialState: {
     flex: 1,

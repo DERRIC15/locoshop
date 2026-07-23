@@ -1,4 +1,3 @@
-const mongoose = require('mongoose');
 const { env } = require('../config/env');
 const { Order } = require('../models/Order');
 const { Product } = require('../models/Product');
@@ -10,82 +9,68 @@ const { assignDeliveryPartner, initialTracking } = require('./deliveryService');
 const { createPayment } = require('./paymentService');
 
 async function checkout(customer, payload) {
-  const session = await mongoose.startSession();
-  session.startTransaction();
+  const shop = await Shop.findById(payload.shop);
+  if (!shop || shop.status !== 'approved') throw new ApiError(404, 'Shop not available');
 
-  try {
-    const shop = await Shop.findById(payload.shop).session(session);
-    if (!shop || shop.status !== 'approved') throw new ApiError(404, 'Shop not available');
+  const productIds = payload.items.map((item) => item.product);
+  const products = await Product.find({ _id: { $in: productIds }, shop: shop._id, isActive: true });
+  const productMap = new Map(products.map((product) => [product._id.toString(), product]));
 
-    const productIds = payload.items.map((item) => item.product);
-    const products = await Product.find({ _id: { $in: productIds }, shop: shop._id, isActive: true }).session(session);
-    const productMap = new Map(products.map((product) => [product._id.toString(), product]));
+  const orderItems = [];
+  let subtotal = 0;
 
-    const orderItems = [];
-    let subtotal = 0;
+  for (const item of payload.items) {
+    const product = productMap.get(item.product);
+    if (!product) throw new ApiError(400, `Product not available: ${item.product}`);
 
-    for (const item of payload.items) {
-      const product = productMap.get(item.product);
-      if (!product) throw new ApiError(400, `Product not available: ${item.product}`);
-      if (product.stock < item.quantity) throw new ApiError(400, `Insufficient stock for ${product.name}`);
-
-      product.stock -= item.quantity;
-      await product.save({ session });
-
-      const lineTotal = product.price * item.quantity;
-      subtotal += lineTotal;
-      orderItems.push({
-        product: product._id,
-        name: product.name,
-        image: product.images[0],
-        quantity: item.quantity,
-        unitPrice: product.price,
-        lineTotal
-      });
-    }
-
-    const deliveryFee = subtotal >= 500 ? 0 : 30;
-    const tax = Number((subtotal * 0.05).toFixed(2));
-    const total = Number((subtotal + deliveryFee + tax).toFixed(2));
-    const commissionAmount = Number((subtotal * env.commissionRate).toFixed(2));
-    const payment = await createPayment({ amount: total, provider: payload.paymentProvider });
-    const deliveryPartner = await assignDeliveryPartner();
-
-    const [order] = await Order.create(
-      [
-        {
-          customer: customer._id,
-          shop: shop._id,
-          owner: shop.owner,
-          items: orderItems,
-          subtotal,
-          deliveryFee,
-          tax,
-          total,
-          commissionRate: env.commissionRate,
-          commissionAmount,
-          shopEarnings: Number((subtotal - commissionAmount).toFixed(2)),
-          payment,
-          deliveryAddress: {
-            ...payload.deliveryAddress,
-            location: toPoint(payload.deliveryAddress.location)
-          },
-          deliveryPartner,
-          tracking: initialTracking(shop.location),
-          statusHistory: [{ status: 'pending', note: 'Order placed', changedBy: customer._id }]
-        }
-      ],
-      { session }
+    const updatedProduct = await Product.findOneAndUpdate(
+      { _id: product._id, stock: { $gte: item.quantity }, isActive: true },
+      { $inc: { stock: -item.quantity } },
+      { new: true }
     );
 
-    await session.commitTransaction();
-    return order;
-  } catch (error) {
-    await session.abortTransaction();
-    throw error;
-  } finally {
-    session.endSession();
+    if (!updatedProduct) throw new ApiError(400, `Insufficient stock for ${product.name}`);
+
+    const lineTotal = product.price * item.quantity;
+    subtotal += lineTotal;
+    orderItems.push({
+      product: product._id,
+      name: product.name,
+      image: product.images[0],
+      quantity: item.quantity,
+      unitPrice: product.price,
+      lineTotal
+    });
   }
+
+  const deliveryFee = subtotal >= 500 ? 0 : 30;
+  const tax = Number((subtotal * 0.05).toFixed(2));
+  const total = Number((subtotal + deliveryFee + tax).toFixed(2));
+  const commissionAmount = Number((subtotal * env.commissionRate).toFixed(2));
+  const payment = await createPayment({ amount: total, provider: payload.paymentProvider });
+  const deliveryPartner = await assignDeliveryPartner();
+
+  return Order.create({
+    customer: customer._id,
+    shop: shop._id,
+    owner: shop.owner,
+    items: orderItems,
+    subtotal,
+    deliveryFee,
+    tax,
+    total,
+    commissionRate: env.commissionRate,
+    commissionAmount,
+    shopEarnings: Number((subtotal - commissionAmount).toFixed(2)),
+    payment,
+    deliveryAddress: {
+      ...payload.deliveryAddress,
+      location: toPoint(payload.deliveryAddress.location)
+    },
+    deliveryPartner,
+    tracking: initialTracking(shop.location),
+    statusHistory: [{ status: 'pending', note: 'Order placed', changedBy: customer._id }]
+  });
 }
 
 async function listOrders(user, query) {

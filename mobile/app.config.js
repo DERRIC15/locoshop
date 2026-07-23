@@ -2,8 +2,8 @@ import 'dotenv/config';
 
 export default {
   expo: {
-    name: 'LocalMarket',
-    slug: 'localmarket',
+    name: 'D Shops',
+    slug: 'd-shops',
     version: '1.0.0',
     orientation: 'portrait',
     icon: './assets/icon.png',

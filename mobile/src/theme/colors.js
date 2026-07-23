@@ -1,26 +1,29 @@
 export const colors = {
-  // Brand Colors
-  primary: '#4F46E5',       // Modern Indigo
-  primaryLight: '#EEF2FF',
-  primaryDark: '#3730A3',
+  // D Shops premium brand system
+  primary: '#6D28D9',
+  primaryLight: '#F3E8FF',
+  primaryDark: '#2E1065',
 
-  secondary: '#10B981',     // Modern Emerald (Success/Market)
+  secondary: '#10B981',
   secondaryLight: '#ECFDF5',
 
-  accent: '#F59E0B',        // Warm Amber for CTA buttons
+  accent: '#F59E0B',
+  cyan: '#06B6D4',
+  violet: '#8B5CF6',
+  coral: '#FB7185',
+  midnight: '#080A1F',
 
-  // Neutrals (International standard)
-  ink: '#0F172A',           // Deep Slate (High readability)
-  slate: '#475569',         // Muted Slate
-  muted: '#94A3B8',         // Light Slate
-  border: '#E2E8F0',        // Subtle Border
+  // Neutrals
+  ink: '#0F172A',
+  slate: '#475569',
+  muted: '#94A3B8',
+  border: '#E2E8F0',
 
-  // Surface Colors
   surface: '#FFFFFF',
-  background: '#F8FAFC',    // Very light slate-blue tint background
+  glass: 'rgba(255,255,255,0.78)',
+  background: '#F8FAFC',
 
-  // Feedback
-  danger: '#EF4444',        // Vibrant Red
+  danger: '#EF4444',
   warning: '#F59E0B',
   success: '#10B981',
   info: '#3B82F6',

@@ -1,6 +1,6 @@
-# LocalMarket Mobile
+# D Shops Mobile
 
-Expo React Native Android app for the LocalMarket backend.
+Expo React Native Android app for the D Shops backend.
 
 ## Setup
 
