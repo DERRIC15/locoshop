@@ -26,6 +26,7 @@ if (Test-Path $AndroidSdk) {
 
 $env:GRADLE_USER_HOME = $GradleUserHome
 $env:NODE_ENV = "development"
+$env:EXPO_PUBLIC_API_URL = "http://10.0.2.2:5000/api/v1"
 
 function Test-PortListening($Port) {
   $connection = Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue
