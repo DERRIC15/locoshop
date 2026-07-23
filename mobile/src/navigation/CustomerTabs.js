@@ -1,6 +1,6 @@
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
-import { Platform } from 'react-native';
+import { Platform, View, StyleSheet } from 'react-native';
 import { HomeScreen } from '../screens/customer/HomeScreen';
 import { ProductSearchScreen } from '../screens/customer/ProductSearchScreen';
 import { CartScreen } from '../screens/customer/CartScreen';
@@ -16,25 +16,31 @@ export function CustomerTabs() {
     <Tab.Navigator
       screenOptions={({ route }) => ({
         headerShown: false,
-        tabBarActiveTintColor: colors.primary,
-        tabBarInactiveTintColor: colors.slate,
+        tabBarActiveTintColor: colors.surface,
+        tabBarInactiveTintColor: '#A5B4FC',
         tabBarLabelStyle: {
-          fontSize: 11,
-          fontWeight: '600',
-          marginBottom: Platform.OS === 'ios' ? 0 : 8,
+          fontSize: 10,
+          fontWeight: '800',
+          marginBottom: Platform.OS === 'ios' ? 0 : 7,
         },
         tabBarStyle: {
-          height: Platform.OS === 'ios' ? 88 : 68,
-          paddingTop: 10,
-          backgroundColor: colors.surface,
-          borderTopWidth: 1,
-          borderTopColor: colors.border,
-          // Modern subtle shadow for tab bar
-          shadowColor: '#000',
-          shadowOffset: { width: 0, height: -2 },
-          shadowOpacity: 0.03,
-          shadowRadius: 10,
-          elevation: 8,
+          position: 'absolute',
+          left: 16,
+          right: 16,
+          bottom: Platform.OS === 'ios' ? 18 : 12,
+          height: Platform.OS === 'ios' ? 78 : 66,
+          paddingTop: 8,
+          paddingHorizontal: 8,
+          borderRadius: 24,
+          backgroundColor: colors.midnight,
+          borderTopWidth: 0,
+          borderWidth: 1,
+          borderColor: 'rgba(139,92,246,0.35)',
+          shadowColor: colors.primary,
+          shadowOffset: { width: 0, height: 12 },
+          shadowOpacity: 0.22,
+          shadowRadius: 24,
+          elevation: 18,
         },
         tabBarIcon: ({ focused, color, size }) => {
           let iconName;
@@ -51,7 +57,11 @@ export function CustomerTabs() {
             iconName = focused ? 'person' : 'person-outline';
           }
 
-          return <Ionicons name={iconName} size={24} color={color} />;
+          return (
+            <View style={[styles.iconWrap, focused && styles.iconWrapActive]}>
+              <Ionicons name={iconName} size={focused ? 22 : 21} color={color} />
+            </View>
+          );
         },
       })}
     >
@@ -63,3 +73,21 @@ export function CustomerTabs() {
     </Tab.Navigator>
   );
 }
+
+const styles = StyleSheet.create({
+  iconWrap: {
+    width: 36,
+    height: 28,
+    borderRadius: 14,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  iconWrapActive: {
+    backgroundColor: colors.primary,
+    shadowColor: colors.violet,
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0.7,
+    shadowRadius: 12,
+    elevation: 6,
+  },
+});

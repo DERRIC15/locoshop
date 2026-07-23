@@ -39,7 +39,7 @@ export function LoginScreen() {
   return (
     <Screen>
       <View style={styles.hero}>
-        <Text style={styles.brand}>LocalMarket</Text>
+        <Text style={styles.brand}>D Shops</Text>
         <Text style={styles.subtitle}>{intent === 'login' ? 'Login with OTP using your phone number or email.' : 'Create your account with one OTP verification.'}</Text>
       </View>
 
